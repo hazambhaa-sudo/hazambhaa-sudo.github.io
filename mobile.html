@@ -1,7 +1,258 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تطبيقات الموبايل بالعربي | طريق المبرمج</title><meta name="description" content="تطبيقات الموبايل ليها قيود غير المواقع: شاشة صغيرة، ولمس، ونت ممكن يقطع، وصلاحيات لازم المستخدم يوافق عليها."><style>body{font-family:Tahoma,Arial,sans-serif;max-width:720px;margin:auto;padding:16px;line-height:1.9;background:#fff;color:#14201e}a{color:#0b7a66}nav a{margin-left:14px}pre{direction:ltr;text-align:left;background:#10201d;color:#d9f2ec;padding:12px;border-radius:8px;overflow-x:auto}article{border-top:1px solid #ddd;margin-top:24px}</style>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تطبيقات الموبايل بالعربي | طريق المبرمج</title>
+<meta name="description" content="تطبيقات الموبايل ليها قيود غير المواقع: شاشة صغيرة، ولمس، ونت ممكن يقطع، وصلاحيات لازم المستخدم يوافق عليها.">
+<link rel="canonical" href="https://hazambhaa-sudo.github.io/mobile.html">
+<meta property="og:title" content="تطبيقات الموبايل بالعربي | طريق المبرمج">
+<meta property="og:description" content="تطبيقات الموبايل ليها قيود غير المواقع: شاشة صغيرة، ولمس، ونت ممكن يقطع، وصلاحيات لازم المستخدم يوافق عليها.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hazambhaa-sudo.github.io/mobile.html">
+<meta property="og:locale" content="ar_AR">
+<style>
+:root{
+  --brand:#0b7a66;
+  --brand-dark:#085c4d;
+  --brand-soft:#eaf6f3;
+  --bg:#f7faf9;
+  --card:#ffffff;
+  --text:#162421;
+  --muted:#516460;
+  --border:#dce7e4;
+  --code-bg:#0f1f1c;
+  --code-text:#dcf5ef;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.95;
+  font-size:17px;
+}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  max-width:980px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.brand{
+  font-weight:700;
+  font-size:1.15rem;
+  color:var(--brand-dark);
+}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.95rem}
+nav a{color:var(--text);font-weight:500}
+nav a:hover{color:var(--brand);text-decoration:none}
+nav a.cta{
+  background:var(--brand);
+  color:#fff;
+  padding:6px 14px;
+  border-radius:8px;
+}
+nav a.cta:hover{background:var(--brand-dark)}
+.container{
+  max-width:880px;
+  margin:28px auto;
+  padding:0 18px;
+}
+.hero{
+  background:linear-gradient(135deg,#0b7a66,#0d594b);
+  color:#fff;
+  padding:36px 26px;
+  border-radius:16px;
+  margin-bottom:28px;
+}
+.hero h1{margin:0 0 10px;font-size:2rem;line-height:1.4;color:#fff}
+.hero p{margin:0 0 18px;opacity:.95;max-width:660px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;
+  padding:10px 20px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:.95rem;
+}
+.btn-light{background:#fff;color:var(--brand-dark)}
+.btn-outline{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px 26px;
+  margin-bottom:22px;
+}
+h1{font-size:1.9rem;color:var(--brand-dark);margin-top:0;line-height:1.45}
+h2{font-size:1.35rem;color:var(--brand-dark);margin:26px 0 12px;line-height:1.45}
+h3{font-size:1.1rem;color:var(--text);margin:18px 0 8px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:16px;
+  margin-top:14px;
+}
+.track-card{
+  display:block;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  color:var(--text);
+  transition:border-color .15s,transform .15s;
+}
+.track-card:hover{
+  border-color:var(--brand);
+  transform:translateY(-2px);
+  text-decoration:none;
+}
+.track-card h3{margin:0 0 6px;color:var(--brand-dark);font-size:1.08rem}
+.track-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}
+.track-num{
+  display:inline-block;
+  background:var(--brand-soft);
+  color:var(--brand-dark);
+  font-size:.78rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:99px;
+  margin-bottom:8px;
+}
+.badge-new{
+  background:#fef3c7;
+  color:#92400e;
+  margin-right:6px;
+}
+.toc{
+  background:var(--brand-soft);
+  border:1px solid #cce3dd;
+  border-radius:12px;
+  padding:16px 22px;
+  margin:18px 0 24px;
+}
+.toc h2{margin:0 0 10px;font-size:1.1rem}
+.toc ol{margin:0;padding-right:20px;columns:2;column-gap:24px}
+.toc li{margin-bottom:6px;font-size:.94rem}
+@media(max-width:600px){
+  .toc ol{columns:1}
+  .hero h1{font-size:1.55rem}
+  .panel{padding:18px 16px}
+}
+article{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px 24px;
+  margin-bottom:18px;
+}
+article h2{margin-top:0;color:var(--brand-dark);font-size:1.25rem}
+pre{
+  direction:ltr;
+  text-align:left;
+  background:var(--code-bg);
+  color:var(--code-text);
+  padding:14px 16px;
+  border-radius:10px;
+  overflow-x:auto;
+  font-size:.9rem;
+  line-height:1.6;
+  margin:14px 0;
+}
+code{font-family:Consolas,"Courier New",monospace}
+.lesson-nav{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:26px;
+}
+.lesson-nav a{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:600;
+  color:var(--brand-dark);
+}
+.lesson-nav a:hover{border-color:var(--brand);text-decoration:none}
+.rating-box{
+  background:var(--brand-soft);
+  border:1px solid #cce3dd;
+  border-radius:14px;
+  padding:22px 24px;
+  margin-top:26px;
+}
+.rating-box h2{margin-top:0;font-size:1.25rem}
+.site-footer{
+  background:#fff;
+  border-top:1px solid var(--border);
+  margin-top:44px;
+  padding:24px 18px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.9rem;
+}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:10px}
+input,select,textarea{
+  font-family:inherit;
+  font-size:1rem;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:#fff;
+  color:var(--text);
+}
+button{
+  background:var(--brand);
+  color:#fff;
+  border:0;
+  padding:10px 22px;
+  border-radius:8px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+}
+button:hover{background:var(--brand-dark)}
+.muted{color:var(--muted);font-size:.92rem}
+.breadcrumb{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "تطبيقات الموبايل", "description": "تطبيقات الموبايل ليها قيود غير المواقع: شاشة صغيرة، ولمس، ونت ممكن يقطع، وصلاحيات لازم المستخدم يوافق عليها.", "inLanguage": "ar", "url": "https://hazambhaa-sudo.github.io/mobile.html", "provider": {"@type": "Organization", "name": "طريق المبرمج", "url": "https://hazambhaa-sudo.github.io"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://hazambhaa-sudo.github.io/"}, {"@type": "ListItem", "position": 2, "name": "تطبيقات الموبايل", "item": "https://hazambhaa-sudo.github.io/mobile.html"}]}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641302634578063" crossorigin="anonymous"></script>
-</head><body><nav><a href="/">الرئيسية</a><a href="/about.html">عن الموقع</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/tareek-elmobarmeg/">التطبيق التفاعلي</a></nav><main><h1>تطبيقات الموبايل</h1><p>تطبيقات الموبايل ليها قيود غير المواقع: شاشة صغيرة، ولمس، ونت ممكن يقطع، وصلاحيات لازم المستخدم يوافق عليها.</p><p>ذاكرها إزاي: ارسم الشاشات على ورق الأول، وبعدين ابني شاشة واحدة شغالة، وجرّبها على موبايل حقيقي. بعد كده ضيف التخزين والتنقل.</p><p>قبل النشر اختبر على أكتر من مقاس شاشة، واحتفظ بمفتاح التوقيع في مكان آمن.</p><h2>الدروس</h2><ol><li><a href="#c0">طرق عمل التطبيقات</a></li><li><a href="#c1">أول شاشة بـ Flutter</a></li><li><a href="#c2">تصميم تجربة المستخدم</a></li><li><a href="#c3">النشر على Google Play</a></li><li><a href="#c4">الحالة State</a></li><li><a href="#c5">التخزين والصلاحيات</a></li><li><a href="#c6">أساسيات Dart</a></li><li><a href="#c7">التخطيط Row و Column</a></li><li><a href="#c8">القوائم</a></li><li><a href="#c9">التنقل بين الشاشات</a></li><li><a href="#c10">النماذج</a></li><li><a href="#c11">الاتصال بـ API</a></li><li><a href="#c12">قاعدة بيانات محلية</a></li><li><a href="#c13">إدارة الحالة</a></li><li><a href="#c14">اختبار التطبيق</a></li><li><a href="#c15">توقيع وتحديث التطبيق</a></li></ol><article id="c0"><h2>طرق عمل التطبيقات</h2><p>المستوى: مبتدئ</p><p>Native: ‏Kotlin لأندرويد و Swift لـ iOS. متعدد المنصات: Flutter أو React Native. و PWA: موقع يتثبت كتطبيق.</p><p>قبل ما تختار، اسأل: محتاج أندرويد بس ولا الاتنين؟ محتاج بلوتوث وطابعة وكاميرا؟ وإيه اللغة اللي تعرفها؟ PWA أسرع في النشر، والتطبيق الأصلي بيدي وصول أوسع لإمكانيات الجهاز.</p><h3>راجع نفسك</h3><ul><li>لغة أندرويد الأساسية الحديثة: <strong>Kotlin</strong></li><li>Flutter بيستخدم لغة: <strong>Dart</strong></li><li>PWA هي: <strong>موقع يتثبت كتطبيق</strong></li></ul></article><article id="c1"><h2>أول شاشة بـ Flutter</h2><p>المستوى: متوسط</p><p>كل حاجة في Flutter عبارة عن Widget.</p><p>الواجهة في Flutter شجرة، كل عنصر جواه عناصر. استخدم const للعناصر الثابتة. ولو ظهر خط أصفر وأسود على الشاشة يبقى المحتوى أكبر من المساحة، فاستخدم Expanded أو قائمة بتتحرك.</p><pre>import &#x27;package:flutter/material.dart&#x27;;
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">طريق المبرمج</a>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="/">الرئيسية</a>
+      <a href="/basics.html">الأساسيات</a>
+      <a href="/python.html">Python</a>
+      <a href="/web.html">الويب</a>
+      <a href="/databases.html">قواعد البيانات</a>
+      <a href="/about.html">عن الموقع</a>
+      <a href="/contact.html">اتصل بنا</a>
+      <a class="cta" href="/tareek-elmobarmeg/" rel="nofollow">التطبيق التفاعلي</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+<div class="breadcrumb"><a href="/">الرئيسية</a> ← تطبيقات الموبايل</div><section class="panel"><h1>تطبيقات الموبايل</h1><p>تطبيقات الموبايل ليها قيود غير المواقع: شاشة صغيرة، ولمس، ونت ممكن يقطع، وصلاحيات لازم المستخدم يوافق عليها.</p><p>ذاكرها إزاي: ارسم الشاشات على ورق الأول، وبعدين ابني شاشة واحدة شغالة، وجرّبها على موبايل حقيقي. بعد كده ضيف التخزين والتنقل.</p><p>قبل النشر اختبر على أكتر من مقاس شاشة، واحتفظ بمفتاح التوقيع في مكان آمن.</p></section><section class="toc"><h2>محتويات المسار (16 درسًا)</h2><ol><li><a href="#c0">طرق عمل التطبيقات</a></li><li><a href="#c1">أول شاشة بـ Flutter</a></li><li><a href="#c2">تصميم تجربة المستخدم</a></li><li><a href="#c3">النشر على Google Play</a></li><li><a href="#c4">الحالة State</a></li><li><a href="#c5">التخزين والصلاحيات</a></li><li><a href="#c6">أساسيات Dart</a></li><li><a href="#c7">التخطيط Row و Column</a></li><li><a href="#c8">القوائم</a></li><li><a href="#c9">التنقل بين الشاشات</a></li><li><a href="#c10">النماذج</a></li><li><a href="#c11">الاتصال بـ API</a></li><li><a href="#c12">قاعدة بيانات محلية</a></li><li><a href="#c13">إدارة الحالة</a></li><li><a href="#c14">اختبار التطبيق</a></li><li><a href="#c15">توقيع وتحديث التطبيق</a></li></ol></section><article id="c0"><h2>طرق عمل التطبيقات</h2><p>المستوى: مبتدئ</p><p>Native: ‏Kotlin لأندرويد و Swift لـ iOS. متعدد المنصات: Flutter أو React Native. و PWA: موقع يتثبت كتطبيق.</p><p>قبل ما تختار، اسأل: محتاج أندرويد بس ولا الاتنين؟ محتاج بلوتوث وطابعة وكاميرا؟ وإيه اللغة اللي تعرفها؟ PWA أسرع في النشر، والتطبيق الأصلي بيدي وصول أوسع لإمكانيات الجهاز.</p><h3>راجع نفسك</h3><ul><li>لغة أندرويد الأساسية الحديثة: <strong>Kotlin</strong></li><li>Flutter بيستخدم لغة: <strong>Dart</strong></li><li>PWA هي: <strong>موقع يتثبت كتطبيق</strong></li></ul></article><article id="c1"><h2>أول شاشة بـ Flutter</h2><p>المستوى: متوسط</p><p>كل حاجة في Flutter عبارة عن Widget.</p><p>الواجهة في Flutter شجرة، كل عنصر جواه عناصر. استخدم const للعناصر الثابتة. ولو ظهر خط أصفر وأسود على الشاشة يبقى المحتوى أكبر من المساحة، فاستخدم Expanded أو قائمة بتتحرك.</p><pre>import &#x27;package:flutter/material.dart&#x27;;
 void main() =&gt; runApp(const MaterialApp(
   home: Scaffold(body: Center(child: Text(&#x27;أهلا&#x27;)))));</pre><h3>راجع نفسك</h3><ul><li>عناصر Flutter اسمها: <strong>Widgets</strong></li><li>Scaffold بيدي: <strong>هيكل الشاشة</strong></li><li>runApp بتعمل: <strong>تشغيل التطبيق</strong></li></ul></article><article id="c2"><h2>تصميم تجربة المستخدم</h2><p>المستوى: متقدم</p><p>ارسم الشاشات على ورق الأول. خلي الزرار كبير، والخطوات قليلة، وجرّب مع ناس حقيقيين.</p><p>اسأل المستخدم عايز يعمل إيه، وخلي أهم إجراء واضح في كل شاشة. اعرض حالة التحميل والفراغ والخطأ. وأسرع اختبار: ادي الموبايل لحد وشوفه بيتلخبط فين من غير ما تساعده.</p><h3>راجع نفسك</h3><ul><li>أول خطوة كويسة: <strong>رسم الشاشات</strong></li><li>الزرار على الموبايل: <strong>كبير وسهل اللمس</strong></li><li>اختبار المستخدمين بيكشف: <strong>أماكن اللخبطة</strong></li></ul></article><article id="c3"><h2>النشر على Google Play</h2><p>المستوى: احتراف</p><p>محتاج حساب مطور (رسوم لمرة واحدة)، ملف AAB موقّع، أيقونة وصور، وسياسة خصوصية.</p><p>الحساب الشخصي الجديد لازم يعمل اختبار مغلق بـ 12 مختبر لمدة 14 يوم متواصلين.</p><p>جهز اسم واضح ووصف صادق وصور حقيقية من التطبيق. املا استبيان أمان البيانات بدقة، لأن أي اختلاف بينه وبين تصرف التطبيق ممكن يوقفه. وراجع متطلبات المتجر الحالية قبل الرفع.</p><h3>راجع نفسك</h3><ul><li>صيغة الرفع على المتجر: <strong>AAB</strong></li><li>عدد المختبرين للحساب الشخصي الجديد: <strong>12 على الأقل</strong></li><li>مدة الاختبار المغلق: <strong>14 يوم</strong></li></ul></article><article id="c4"><h2>الحالة State</h2><p>المستوى: متقدم</p><p>لما البيانات تتغير الشاشة لازم تتبني تاني. في StatefulWidget بنستخدم setState.</p><p>أي تغيير في البيانات من غير setState مش هيظهر على الشاشة. متعملش setState بعد ما الشاشة تتقفل، وافحص mounted بعد أي عملية بتاخد وقت.</p><pre>setState(() {
   count++;
@@ -9,4 +260,49 @@ void main() =&gt; runApp(const MaterialApp(
   String? name;
   print(name ?? &#x27;ضيف&#x27;);
 }</pre><h3>راجع نفسك</h3><ul><li>المثال يطبع: <strong>ضيف</strong></li><li>String? معناها: <strong>ممكن تبقى null</strong></li><li>final: <strong>تتعين مرة</strong></li></ul></article><article id="c7"><h2>التخطيط Row و Column</h2><p>المستوى: مبتدئ</p><p>Row أفقي و Column رأسي.</p><p>المحور الرئيسي في Row أفقي وفي Column رأسي، وتقدر توزع العناصر بـ mainAxisAlignment. و SizedBox طريقة بسيطة للمسافة بين عنصرين.</p><pre>Column(children: [Text(&#x27;1&#x27;), Text(&#x27;2&#x27;)])</pre><h3>راجع نفسك</h3><ul><li>Column بترص: <strong>رأسي</strong></li><li>Row بترص: <strong>أفقي</strong></li><li>Padding بتضيف: <strong>مسافة</strong></li></ul></article><article id="c8"><h2>القوائم</h2><p>المستوى: متوسط</p><p>ListView.builder بتبني العناصر الظاهرة بس.</p><p>builder بتبني اللي ظاهر بس، فتنفع لآلاف الأصناف. خلي كل عنصر في القائمة بسيط، واعرض رسالة &quot;مفيش أصناف&quot; لما تبقى فاضية بدل شاشة بيضا.</p><pre>ListView.builder(itemCount: 100, itemBuilder: (c, i) =&gt; Text(&#x27;$i&#x27;))</pre><h3>راجع نفسك</h3><ul><li>ميزة builder: <strong>كفاءة مع القوائم الطويلة</strong></li><li>itemCount: <strong>عدد العناصر</strong></li><li>القائمة بتتحرك بـ: <strong>Scroll</strong></li></ul></article><article id="c9"><h2>التنقل بين الشاشات</h2><p>المستوى: متوسط</p><p>Navigator بيدير الشاشات كـ Stack.</p><p>تقدر تبعت بيانات للشاشة الجديدة في الـ constructor، وترجع نتيجة مع pop وتستناها بـ await. جرب زرار الرجوع بتاع الأندرويد في كل شاشة.</p><pre>Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; const Details()));</pre><h3>راجع نفسك</h3><ul><li>push بتفتح: <strong>شاشة جديدة</strong></li><li>pop بترجع: <strong>للشاشة السابقة</strong></li><li>الشاشات مترتبة كـ: <strong>Stack</strong></li></ul></article><article id="c10"><h2>النماذج</h2><p>المستوى: متوسط</p><p>TextField و TextEditingController لقراءة المدخلات.</p><p>اعمل dispose للـ controller لما الشاشة تتقفل. وحط الخانات جوه Form واستخدم validator. وتأكد إن لوحة المفاتيح مش مغطية الزرار على الشاشات الصغيرة.</p><pre>final c = TextEditingController();
-TextField(controller: c)</pre><h3>راجع نفسك</h3><ul><li>controller بيقرأ: <strong>النص المكتوب</strong></li><li>للأرقام نحدد: <strong>keyboardType</strong></li><li>validator: <strong>يتحقق من الإدخال</strong></li></ul></article><article id="c11"><h2>الاتصال بـ API</h2><p>المستوى: متقدم</p><p>حزمة http بتجيب بيانات JSON. اعرض تحميل وخطأ.</p><p>الشبكة ممكن تقطع أو ترد ببطء، فحط مهلة، وافحص كود الرد قبل ما تقرأ البيانات. متحطش مفاتيح سرية جوه التطبيق لأن أي حد يقدر يفكه.</p><pre>final r = await http.get(Uri.parse(&#x27;https://example.com/api&#x27;));</pre><h3>راجع نفسك</h3><ul><li>JSON: <strong>صيغة بيانات نصية</strong></li><li>كود النجاح: <strong>200</strong></li><li>أثناء التحميل نعرض: <strong>مؤشر تحميل</strong></li></ul></article><article id="c12"><h2>قاعدة بيانات محلية</h2><p>المستوى: متقدم</p><p>sqflite بتدي SQLite جوه التطبيق.</p><p>صمم الجداول قبل الكود. ولما تغير شكل جدول في تحديث جديد، اكتب خطوة ترقية عشان بيانات المستخدم القديمة متضيعش. ومتعتمدش على التطبيق إنه يفضل متسطب.</p><pre>await db.insert(&#x27;items&#x27;, {&#x27;name&#x27;: &#x27;لبن&#x27;});</pre><h3>راجع نفسك</h3><ul><li>sqflite: <strong>SQLite للتطبيق</strong></li><li>البيانات المحلية: <strong>تشتغل من غير نت</strong></li><li>insert بتعمل: <strong>إضافة صف</strong></li></ul></article><article id="c13"><h2>إدارة الحالة</h2><p>المستوى: متقدم</p><p>لما التطبيق يكبر استخدم Provider أو Riverpod بدل setState في كل حتة.</p><p>ابدأ بـ setState، ولما تلاقي نفسك بتمرر نفس البيانات في شاشات كتير، انقلها لمدير حالة. خلي حسابات الفلوس في كلاسات منفصلة عن الواجهة.</p><h3>راجع نفسك</h3><ul><li>Provider لـ: <strong>مشاركة الحالة</strong></li><li>setState مناسبة لـ: <strong>حالة صغيرة محلية</strong></li><li>فصل المنطق عن الواجهة: <strong>يسهل الاختبار</strong></li></ul></article><article id="c14"><h2>اختبار التطبيق</h2><p>المستوى: احتراف</p><p>unit test للمنطق و widget test للواجهة، وجرّب على أجهزة حقيقية.</p><p>المحاكي مفيد، بس مش بيمثل الطابعة والكاميرا والبطارية زي جهاز حقيقي. جرب من غير نت، ومع خط كبير، وبعد ما تقفل التطبيق وتفتحه.</p><pre>test(&#x27;sum&#x27;, () =&gt; expect(1 + 1, 2));</pre><h3>راجع نفسك</h3><ul><li>widget test بيختبر: <strong>الواجهة</strong></li><li>expect بتقارن: <strong>الناتج بالمتوقع</strong></li><li>الجهاز الحقيقي: <strong>بيكشف مشاكل</strong></li></ul></article><article id="c15"><h2>توقيع وتحديث التطبيق</h2><p>المستوى: احتراف</p><p>احتفظ بمفتاح التوقيع، وزود versionCode مع كل تحديث.</p><p>لو ضيعت مفتاح التوقيع ممكن متقدرش تحدث التطبيق بنفس الطريقة، فخد منه نسختين في أماكن آمنة. انشر التحديث على نسبة صغيرة الأول لو المتجر متيح ده.</p><pre>flutter build appbundle</pre><h3>راجع نفسك</h3><ul><li>المفتاح: <strong>نحفظه بأمان</strong></li><li>كل تحديث محتاج: <strong>versionCode أعلى</strong></li><li>appbundle بيطلع: <strong>AAB</strong></li></ul></article></main><hr><p>طريق المبرمج · حازم أحمد بهاء · <span dir="ltr">hazambhaa@gmail.com</span></p></body></html>
+TextField(controller: c)</pre><h3>راجع نفسك</h3><ul><li>controller بيقرأ: <strong>النص المكتوب</strong></li><li>للأرقام نحدد: <strong>keyboardType</strong></li><li>validator: <strong>يتحقق من الإدخال</strong></li></ul></article><article id="c11"><h2>الاتصال بـ API</h2><p>المستوى: متقدم</p><p>حزمة http بتجيب بيانات JSON. اعرض تحميل وخطأ.</p><p>الشبكة ممكن تقطع أو ترد ببطء، فحط مهلة، وافحص كود الرد قبل ما تقرأ البيانات. متحطش مفاتيح سرية جوه التطبيق لأن أي حد يقدر يفكه.</p><pre>final r = await http.get(Uri.parse(&#x27;https://example.com/api&#x27;));</pre><h3>راجع نفسك</h3><ul><li>JSON: <strong>صيغة بيانات نصية</strong></li><li>كود النجاح: <strong>200</strong></li><li>أثناء التحميل نعرض: <strong>مؤشر تحميل</strong></li></ul></article><article id="c12"><h2>قاعدة بيانات محلية</h2><p>المستوى: متقدم</p><p>sqflite بتدي SQLite جوه التطبيق.</p><p>صمم الجداول قبل الكود. ولما تغير شكل جدول في تحديث جديد، اكتب خطوة ترقية عشان بيانات المستخدم القديمة متضيعش. ومتعتمدش على التطبيق إنه يفضل متسطب.</p><pre>await db.insert(&#x27;items&#x27;, {&#x27;name&#x27;: &#x27;لبن&#x27;});</pre><h3>راجع نفسك</h3><ul><li>sqflite: <strong>SQLite للتطبيق</strong></li><li>البيانات المحلية: <strong>تشتغل من غير نت</strong></li><li>insert بتعمل: <strong>إضافة صف</strong></li></ul></article><article id="c13"><h2>إدارة الحالة</h2><p>المستوى: متقدم</p><p>لما التطبيق يكبر استخدم Provider أو Riverpod بدل setState في كل حتة.</p><p>ابدأ بـ setState، ولما تلاقي نفسك بتمرر نفس البيانات في شاشات كتير، انقلها لمدير حالة. خلي حسابات الفلوس في كلاسات منفصلة عن الواجهة.</p><h3>راجع نفسك</h3><ul><li>Provider لـ: <strong>مشاركة الحالة</strong></li><li>setState مناسبة لـ: <strong>حالة صغيرة محلية</strong></li><li>فصل المنطق عن الواجهة: <strong>يسهل الاختبار</strong></li></ul></article><article id="c14"><h2>اختبار التطبيق</h2><p>المستوى: احتراف</p><p>unit test للمنطق و widget test للواجهة، وجرّب على أجهزة حقيقية.</p><p>المحاكي مفيد، بس مش بيمثل الطابعة والكاميرا والبطارية زي جهاز حقيقي. جرب من غير نت، ومع خط كبير، وبعد ما تقفل التطبيق وتفتحه.</p><pre>test(&#x27;sum&#x27;, () =&gt; expect(1 + 1, 2));</pre><h3>راجع نفسك</h3><ul><li>widget test بيختبر: <strong>الواجهة</strong></li><li>expect بتقارن: <strong>الناتج بالمتوقع</strong></li><li>الجهاز الحقيقي: <strong>بيكشف مشاكل</strong></li></ul></article><article id="c15"><h2>توقيع وتحديث التطبيق</h2><p>المستوى: احتراف</p><p>احتفظ بمفتاح التوقيع، وزود versionCode مع كل تحديث.</p><p>لو ضيعت مفتاح التوقيع ممكن متقدرش تحدث التطبيق بنفس الطريقة، فخد منه نسختين في أماكن آمنة. انشر التحديث على نسبة صغيرة الأول لو المتجر متيح ده.</p><pre>flutter build appbundle</pre><h3>راجع نفسك</h3><ul><li>المفتاح: <strong>نحفظه بأمان</strong></li><li>كل تحديث محتاج: <strong>versionCode أعلى</strong></li><li>appbundle بيطلع: <strong>AAB</strong></li></ul></article>
+<div class="lesson-nav"><a href="/web.html">→ المسار السابق: تصميم المواقع</a><a href="/databases.html">المسار التالي: قواعد البيانات وSQL ←</a></div>
+<section class="rating-box" id="rating">
+  <h2>قيّم الصفحة وتواصل معانا</h2>
+  <p>رأيك بيساعدنا نطور الدروس ونصلح أي خطأ بسرعة. اختار تقييمك وابعته مباشرة على بريد الموقع:</p>
+  <form id="rf">
+    <p><label>التقييم:<br>
+      <select id="stars" required style="width:100%;max-width:260px;margin-top:6px">
+        <option value="">اختار عدد النجوم</option>
+        <option value="5">★★★★★ ممتاز</option>
+        <option value="4">★★★★ جيد جدًا</option>
+        <option value="3">★★★ جيد</option>
+        <option value="2">★★ مقبول</option>
+        <option value="1">★ يحتاج تحسين</option>
+      </select>
+    </label></p>
+    <p><label>ملاحظتك أو اقتراحك:<br>
+      <textarea id="op" rows="4" maxlength="600" style="width:100%;margin-top:6px" placeholder="اكتب رأيك في الشرح أو اقترح درس جديد..."></textarea>
+    </label></p>
+    <button type="submit">إرسال التقييم بالبريد</button>
+  </form>
+  <p class="muted" style="margin-top:10px">الزر يفتح برنامج البريد برسالة جاهزة إلى <a href="mailto:hazambhaa@gmail.com"><span dir="ltr">hazambhaa@gmail.com</span></a>، ولو لم يفتح تقدر تراسلنا مباشرة على نفس العنوان.</p>
+</section>
+<script>
+document.getElementById('rf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var s=document.getElementById('stars').value;
+  var b=document.getElementById('op').value;
+  var subj='تقييم طريق المبرمج - تطبيقات الموبايل: '+s+' من 5';
+  location.href='mailto:hazambhaa@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b);
+});
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/">الرئيسية</a>
+    <a href="/about.html">عن الموقع</a>
+    <a href="/contact.html">اتصل بنا</a>
+    <a href="/privacy.html">سياسة الخصوصية</a>
+    <a href="/terms.html">شروط الاستخدام</a>
+  </div>
+  <p>طريق المبرمج · تطوير: حازم أحمد بهاء · <a href="mailto:hazambhaa@gmail.com"><span dir="ltr">hazambhaa@gmail.com</span></a></p>
+</footer>
+</body>
+</html>

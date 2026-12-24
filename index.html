@@ -1,4 +1,340 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>طريق المبرمج | دروس برمجة بالعربي</title><meta name="description" content="دروس عربية في البرمجة والأردوينو والذكاء الاصطناعي بأمثلة وأسئلة مراجعة."><style>body{font-family:Tahoma,Arial,sans-serif;max-width:720px;margin:auto;padding:16px;line-height:1.9;background:#fff;color:#14201e}a{color:#0b7a66}nav a{margin-left:14px}pre{direction:ltr;text-align:left;background:#10201d;color:#d9f2ec;padding:12px;border-radius:8px;overflow-x:auto}article{border-top:1px solid #ddd;margin-top:24px}</style>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طريق المبرمج | دروس برمجة بالعربي من الصفر (13 مسارًا)</title>
+<meta name="description" content="موقع عربي مجاني لتعليم البرمجة من البداية: 13 مسارًا و208 دروس في الأساسيات، بايثون، الويب، الموبايل، قواعد البيانات وSQL، Git وGitHub، الأمن السيبراني، الأردوينو، والذكاء الاصطناعي.">
+<link rel="canonical" href="https://hazambhaa-sudo.github.io/">
+<meta property="og:title" content="طريق المبرمج | دروس برمجة بالعربي من الصفر (13 مسارًا)">
+<meta property="og:description" content="موقع عربي مجاني لتعليم البرمجة من البداية: 13 مسارًا و208 دروس في الأساسيات، بايثون، الويب، الموبايل، قواعد البيانات وSQL، Git وGitHub، الأمن السيبراني، الأردوينو، والذكاء الاصطناعي.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hazambhaa-sudo.github.io/">
+<meta property="og:locale" content="ar_AR">
+<style>
+:root{
+  --brand:#0b7a66;
+  --brand-dark:#085c4d;
+  --brand-soft:#eaf6f3;
+  --bg:#f7faf9;
+  --card:#ffffff;
+  --text:#162421;
+  --muted:#516460;
+  --border:#dce7e4;
+  --code-bg:#0f1f1c;
+  --code-text:#dcf5ef;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.95;
+  font-size:17px;
+}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  max-width:980px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.brand{
+  font-weight:700;
+  font-size:1.15rem;
+  color:var(--brand-dark);
+}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.95rem}
+nav a{color:var(--text);font-weight:500}
+nav a:hover{color:var(--brand);text-decoration:none}
+nav a.cta{
+  background:var(--brand);
+  color:#fff;
+  padding:6px 14px;
+  border-radius:8px;
+}
+nav a.cta:hover{background:var(--brand-dark)}
+.container{
+  max-width:880px;
+  margin:28px auto;
+  padding:0 18px;
+}
+.hero{
+  background:linear-gradient(135deg,#0b7a66,#0d594b);
+  color:#fff;
+  padding:36px 26px;
+  border-radius:16px;
+  margin-bottom:28px;
+}
+.hero h1{margin:0 0 10px;font-size:2rem;line-height:1.4;color:#fff}
+.hero p{margin:0 0 18px;opacity:.95;max-width:660px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;
+  padding:10px 20px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:.95rem;
+}
+.btn-light{background:#fff;color:var(--brand-dark)}
+.btn-outline{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px 26px;
+  margin-bottom:22px;
+}
+h1{font-size:1.9rem;color:var(--brand-dark);margin-top:0;line-height:1.45}
+h2{font-size:1.35rem;color:var(--brand-dark);margin:26px 0 12px;line-height:1.45}
+h3{font-size:1.1rem;color:var(--text);margin:18px 0 8px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:16px;
+  margin-top:14px;
+}
+.track-card{
+  display:block;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  color:var(--text);
+  transition:border-color .15s,transform .15s;
+}
+.track-card:hover{
+  border-color:var(--brand);
+  transform:translateY(-2px);
+  text-decoration:none;
+}
+.track-card h3{margin:0 0 6px;color:var(--brand-dark);font-size:1.08rem}
+.track-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}
+.track-num{
+  display:inline-block;
+  background:var(--brand-soft);
+  color:var(--brand-dark);
+  font-size:.78rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:99px;
+  margin-bottom:8px;
+}
+.badge-new{
+  background:#fef3c7;
+  color:#92400e;
+  margin-right:6px;
+}
+.toc{
+  background:var(--brand-soft);
+  border:1px solid #cce3dd;
+  border-radius:12px;
+  padding:16px 22px;
+  margin:18px 0 24px;
+}
+.toc h2{margin:0 0 10px;font-size:1.1rem}
+.toc ol{margin:0;padding-right:20px;columns:2;column-gap:24px}
+.toc li{margin-bottom:6px;font-size:.94rem}
+@media(max-width:600px){
+  .toc ol{columns:1}
+  .hero h1{font-size:1.55rem}
+  .panel{padding:18px 16px}
+}
+article{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px 24px;
+  margin-bottom:18px;
+}
+article h2{margin-top:0;color:var(--brand-dark);font-size:1.25rem}
+pre{
+  direction:ltr;
+  text-align:left;
+  background:var(--code-bg);
+  color:var(--code-text);
+  padding:14px 16px;
+  border-radius:10px;
+  overflow-x:auto;
+  font-size:.9rem;
+  line-height:1.6;
+  margin:14px 0;
+}
+code{font-family:Consolas,"Courier New",monospace}
+.lesson-nav{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:26px;
+}
+.lesson-nav a{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:600;
+  color:var(--brand-dark);
+}
+.lesson-nav a:hover{border-color:var(--brand);text-decoration:none}
+.rating-box{
+  background:var(--brand-soft);
+  border:1px solid #cce3dd;
+  border-radius:14px;
+  padding:22px 24px;
+  margin-top:26px;
+}
+.rating-box h2{margin-top:0;font-size:1.25rem}
+.site-footer{
+  background:#fff;
+  border-top:1px solid var(--border);
+  margin-top:44px;
+  padding:24px 18px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.9rem;
+}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:10px}
+input,select,textarea{
+  font-family:inherit;
+  font-size:1rem;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:#fff;
+  color:var(--text);
+}
+button{
+  background:var(--brand);
+  color:#fff;
+  border:0;
+  padding:10px 22px;
+  border-radius:8px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+}
+button:hover{background:var(--brand-dark)}
+.muted{color:var(--muted);font-size:.92rem}
+.breadcrumb{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "طريق المبرمج", "url": "https://hazambhaa-sudo.github.io/", "inLanguage": "ar", "description": "منصة تعليمية عربية مجانية لتعليم البرمجة من الصفر في 13 مسارًا و208 دروس."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "أحتاج جهاز قوي عشان أبدأ؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. لتعلّم الأساسيات وتصميم المواقع وPython وقواعد البيانات، أي لابتوب أو كمبيوتر عادي يكفي تمامًا، وكمان تقدر تقرأ كل الدروس من موبايلك."}}, {"@type": "Question", "name": "محتاج أكون شاطر في الإنجليزي؟", "acceptedAnswer": {"@type": "Answer", "text": "كل الشرح هنا بالعربي المبسط. المصطلحات التقنية وأوامر الكود بنكتبها بالإنجليزي زي ما هي مستخدمة في السوق، ومع الممارسة هتتعود عليها بسرعة."}}, {"@type": "Question", "name": "هل الموقع مجاني بالكامل؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، كل الدروس والمسارات مجانية ومتاحة بدون تسجيل حساب."}}, {"@type": "Question", "name": "إزاي أتواصل أو أبلغ عن خطأ في درس؟", "acceptedAnswer": {"@type": "Answer", "text": "من نموذج التقييم في آخر الصفحة أو مباشرة على البريد الإلكتروني hazambhaa@gmail.com."}}]}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641302634578063" crossorigin="anonymous"></script>
-</head><body><nav><a href="/">الرئيسية</a><a href="/about.html">عن الموقع</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/tareek-elmobarmeg/">التطبيق التفاعلي</a></nav><main><h1>طريق المبرمج</h1><p>موقع عربي بيشرح البرمجة من البداية بلغة بسيطة، بأمثلة كود وأسئلة مراجعة، ومعاه تطبيق تفاعلي تكتب فيه بإيدك.</p><h2>تبدأ منين؟</h2><p>لو أول مرة، ابدأ بأساسيات البرمجة، وبعدين اختار حسب هدفك: مواقع، أو موبايل، أو أردوينو، أو ذكاء اصطناعي. اكتب كل مثال بنفسك، واعمل مشروع صغير بعد كل كام فصل.</p><h2>المسارات</h2><ul><li><a href="/basics.html">أساسيات البرمجة</a>: أساسيات البرمجة هي اللي بتفضل معاك مهما غيرت اللغة. المتغيرات والشروط والحلقات والدوال موجودة في كل لغة تقريبًا، والفرق في طريقة الكتابة.</li><li><a href="/python.html">لغة Python</a>: Python لغة قراءتها قريبة من الإنجليزي، ومستخدمة في الأتمتة وتحليل البيانات والذكاء الاصطناعي ومواقع السيرفر. عشان كده هي بداية مناسبة لناس كتير.</li><li><a href="/web.html">تصميم المواقع</a>: أي صفحة ويب مبنية على تلات حاجات: HTML للهيكل، و CSS للشكل، و JavaScript للتفاعل. ولما تحتاج تحفظ بيانات بين المستخدمين بتضيف سيرفر وقاعدة بيانات.</li><li><a href="/mobile.html">تطبيقات الموبايل</a>: تطبيقات الموبايل ليها قيود غير المواقع: شاشة صغيرة، ولمس، ونت ممكن يقطع، وصلاحيات لازم المستخدم يوافق عليها.</li><li><a href="/software.html">السوفت وير وهندسته</a>: هندسة البرمجيات هي إزاي تكتب برنامج تقدر تعدله بعد سنة من غير ما يقع. بتشمل إدارة الإصدارات، والاختبار، وتقسيم الكود، والنشر.</li><li><a href="/hardware.html">الهاردوير والإلكترونيات</a>: الهاردوير بيبدأ من الجهد والتيار والمقاومة، وبعدين المكونات، وبعدين تصميم اللوحات. فهمه بيخليك تعرف المشكلة في الكود ولا في التوصيل.</li><li><a href="/arduino.html">أردوينو</a>: أردوينو لوحة صغيرة بتقرأ من حساسات وتتحكم في ليدات ومحركات. كل برنامج فيه setup بتشتغل مرة، و loop بتتكرر.</li><li><a href="/ai.html">الذكاء الاصطناعي</a>: تعلم الآلة هو إنك تدي الكمبيوتر أمثلة بدل ما تكتبله كل القواعد. جودة البيانات بتأثر على النتيجة أكتر من اسم الخوارزمية.</li><li><a href="/computer-science.html">مواد الكلية</a>: دي المواد اللي طالب الحاسبات بيدرسها ورا الكود: رياضيات متقطعة، وهياكل بيانات، وأنظمة تشغيل، وشبكات، وقواعد بيانات.</li><li><a href="/languages.html">لغات إضافية</a>: لما تتقن لغة واحدة، التانية بتبقى أسهل لأن الأفكار متشابهة. الصفحة دي تعريف بلغات منتشرة ومتى تختار كل واحدة.</li></ul><section><h2>قيّم الموقع</h2><form id="rf"><p><label>تقييمك: <select id="stars" required><option value="">اختار</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label></p><p><label>رأيك<br><textarea id="op" rows="4" maxlength="500" style="width:95%"></textarea></label></p><button>ابعت التقييم</button></form><p>الزرار بيفتح برنامج البريد برسالة جاهزة، ولازم تضغط إرسال. ولو مفتحش، ابعت رأيك على <span dir="ltr">hazambhaa@gmail.com</span></p></section><script>document.getElementById('rf').addEventListener('submit',function(e){e.preventDefault();location.href='mailto:hazambhaa@gmail.com?subject='+encodeURIComponent('تقييم طريق المبرمج: '+document.getElementById('stars').value+' من 5')+'&body='+encodeURIComponent(document.getElementById('op').value)})</script></main><hr><p>طريق المبرمج · حازم أحمد بهاء · <span dir="ltr">hazambhaa@gmail.com</span></p></body></html>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">طريق المبرمج</a>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="/">الرئيسية</a>
+      <a href="/basics.html">الأساسيات</a>
+      <a href="/python.html">Python</a>
+      <a href="/web.html">الويب</a>
+      <a href="/databases.html">قواعد البيانات</a>
+      <a href="/about.html">عن الموقع</a>
+      <a href="/contact.html">اتصل بنا</a>
+      <a class="cta" href="/tareek-elmobarmeg/" rel="nofollow">التطبيق التفاعلي</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+
+<section class="hero">
+  <h1>طريق المبرمج — تعلّم البرمجة بالعربي خطوة بخطوة</h1>
+  <p>منصة تعليمية عربية مجانية بتشرح أساسيات البرمجة، بايثون، الويب، الموبايل، قواعد البيانات وSQL، Git وGitHub، الأمن السيبراني، الأردوينو، والذكاء الاصطناعي بأسلوب بسيط مع أمثلة كود عملية.</p>
+  <div class="hero-actions">
+    <a class="btn btn-light" href="/basics.html">ابدأ بأساسيات البرمجة</a>
+    <a class="btn btn-outline" href="#tracks">تصفح كل المسارات (13)</a>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>إزاي تستفيد من الموقع؟</h2>
+  <p>لو دي أول مرة تتعلم فيها برمجة، ابدأ بمسار <strong>أساسيات البرمجة</strong> الأول عشان تفهم المتغيرات والشروط والحلقات والدوال. بعد كده اختار المسار اللي يناسب هدفك: تصميم مواقع، أو تطبيقات موبايل، أو قواعد بيانات وSQL، أو بايثون والذكاء الاصطناعي، أو الأمن السيبراني والأردوينو.</p>
+  <p>كل مسار متقسم لـ <strong>16 درس مرتبين</strong> من الصفر للتطبيق العملي. اقرأ الفكرة، اكتب المثال بإيدك، جرّب تغيّر القيم وتشوف النتيجة، ومتتنقلش للدرس اللي بعده غير لما تتأكد إنك فاهم المثال.</p>
+</section>
+
+<section id="tracks">
+  <h2>المسارات التعليمية (13 مسار · 208 درس عربي)</h2>
+  <div class="grid">
+    <a class="track-card" href="/basics.html"><span class="track-num">مسار 1 · 16 درس</span><h3>أساسيات البرمجة</h3><p>المتغيرات والشروط والحلقات والدوال والأخطاء — الأساس اللي بيفضل معاك مهما غيرت اللغة.</p></a>
+<a class="track-card" href="/python.html"><span class="track-num">مسار 2 · 16 درس</span><h3>لغة Python</h3><p>لغة قراءتها سهلة ومستخدمة في الأتمتة وتحليل البيانات والذكاء الاصطناعي ومواقع السيرفر.</p></a>
+<a class="track-card" href="/web.html"><span class="track-num">مسار 3 · 16 درس</span><h3>تصميم المواقع</h3><p>HTML للهيكل وCSS للشكل وJavaScript للتفاعل، وصولًا لبناء مواقع كاملة.</p></a>
+<a class="track-card" href="/mobile.html"><span class="track-num">مسار 4 · 16 درس</span><h3>تطبيقات الموبايل</h3><p>تطوير تطبيقات الأندرويد وiOS، التعامل مع الشاشات الصغيرة، الصلاحيات، والعمل بدون إنترنت.</p></a>
+<a class="track-card" href="/databases.html"><span class="track-num">مسار 5 · 16 درس</span><span class="track-num badge-new">جديد</span><h3>قواعد البيانات وSQL</h3><p>الجداول، المفاتيح، الاستعلامات، الربط JOIN، الفهارس، وحماية البيانات من الاختراق.</p></a>
+<a class="track-card" href="/git-github.html"><span class="track-num">مسار 6 · 16 درس</span><span class="track-num badge-new">جديد</span><h3>Git وGitHub</h3><p>حفظ تاريخ الكود، الفروع، حل التعارضات، Pull Requests، والنشر على GitHub Pages.</p></a>
+<a class="track-card" href="/cybersecurity.html"><span class="track-num">مسار 7 · 16 درس</span><span class="track-num badge-new">جديد</span><h3>الأمن السيبراني الأساسي</h3><p>حفظ كلمات المرور، التشفير وHashing، HTTPS، والحماية من XSS وSQL Injection وCSRF.</p></a>
+<a class="track-card" href="/software.html"><span class="track-num">مسار 8 · 16 درس</span><h3>هندسة البرمجيات</h3><p>إدارة الإصدارات، الاختبار، تنظيم الكود، والنشر عشان برنامجك يكبر من غير ما يقع.</p></a>
+<a class="track-card" href="/hardware.html"><span class="track-num">مسار 9 · 16 درس</span><h3>الهاردوير والإلكترونيات</h3><p>الجهد والتيار والمقاومة والمكونات الأساسية وفهم الدوائر الإلكترونية.</p></a>
+<a class="track-card" href="/arduino.html"><span class="track-num">مسار 10 · 16 درس</span><h3>أردوينو</h3><p>قراءة الحساسات، التحكم في الليدات والمحركات، وكتابة setup وloop لمشاريع عملية.</p></a>
+<a class="track-card" href="/ai.html"><span class="track-num">مسار 11 · 16 درس</span><h3>الذكاء الاصطناعي</h3><p>مفاهيم تعلم الآلة، جودة البيانات، النماذج، وتطبيقات الذكاء الاصطناعي للمبتدئين.</p></a>
+<a class="track-card" href="/computer-science.html"><span class="track-num">مسار 12 · 16 درس</span><h3>مواد الكلية</h3><p>رياضيات متقطعة، هياكل بيانات، أنظمة تشغيل، شبكات، وقواعد بيانات.</p></a>
+<a class="track-card" href="/languages.html"><span class="track-num">مسار 13 · 16 درس</span><h3>لغات إضافية</h3><p>تعريف بأشهر لغات البرمجة الأخرى وإمتى تختار كل لغة لمشروعك.</p></a>
+  </div>
+</section>
+
+<section class="panel" style="margin-top:26px">
+  <h2>أسئلة شائعة للمبتدئين</h2>
+  <h3>أحتاج جهاز قوي عشان أبدأ؟</h3><p>لأ. لتعلّم الأساسيات وتصميم المواقع وPython وقواعد البيانات، أي لابتوب أو كمبيوتر عادي يكفي تمامًا، وكمان تقدر تقرأ كل الدروس من موبايلك.</p><h3>محتاج أكون شاطر في الإنجليزي؟</h3><p>كل الشرح هنا بالعربي المبسط. المصطلحات التقنية وأوامر الكود بنكتبها بالإنجليزي زي ما هي مستخدمة في السوق، ومع الممارسة هتتعود عليها بسرعة.</p><h3>هل الموقع مجاني بالكامل؟</h3><p>أيوه، كل الدروس والمسارات مجانية ومتاحة بدون تسجيل حساب.</p><h3>إزاي أتواصل أو أبلغ عن خطأ في درس؟</h3><p>من نموذج التقييم في آخر الصفحة أو مباشرة على البريد الإلكتروني hazambhaa@gmail.com.</p>
+</section>
+
+
+<section class="rating-box" id="rating">
+  <h2>قيّم الصفحة وتواصل معانا</h2>
+  <p>رأيك بيساعدنا نطور الدروس ونصلح أي خطأ بسرعة. اختار تقييمك وابعته مباشرة على بريد الموقع:</p>
+  <form id="rf">
+    <p><label>التقييم:<br>
+      <select id="stars" required style="width:100%;max-width:260px;margin-top:6px">
+        <option value="">اختار عدد النجوم</option>
+        <option value="5">★★★★★ ممتاز</option>
+        <option value="4">★★★★ جيد جدًا</option>
+        <option value="3">★★★ جيد</option>
+        <option value="2">★★ مقبول</option>
+        <option value="1">★ يحتاج تحسين</option>
+      </select>
+    </label></p>
+    <p><label>ملاحظتك أو اقتراحك:<br>
+      <textarea id="op" rows="4" maxlength="600" style="width:100%;margin-top:6px" placeholder="اكتب رأيك في الشرح أو اقترح درس جديد..."></textarea>
+    </label></p>
+    <button type="submit">إرسال التقييم بالبريد</button>
+  </form>
+  <p class="muted" style="margin-top:10px">الزر يفتح برنامج البريد برسالة جاهزة إلى <a href="mailto:hazambhaa@gmail.com"><span dir="ltr">hazambhaa@gmail.com</span></a>، ولو لم يفتح تقدر تراسلنا مباشرة على نفس العنوان.</p>
+</section>
+<script>
+document.getElementById('rf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var s=document.getElementById('stars').value;
+  var b=document.getElementById('op').value;
+  var subj='تقييم طريق المبرمج - الصفحة الرئيسية: '+s+' من 5';
+  location.href='mailto:hazambhaa@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b);
+});
+</script>
+
+
+</main>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/">الرئيسية</a>
+    <a href="/about.html">عن الموقع</a>
+    <a href="/contact.html">اتصل بنا</a>
+    <a href="/privacy.html">سياسة الخصوصية</a>
+    <a href="/terms.html">شروط الاستخدام</a>
+  </div>
+  <p>طريق المبرمج · تطوير: حازم أحمد بهاء · <a href="mailto:hazambhaa@gmail.com"><span dir="ltr">hazambhaa@gmail.com</span></a></p>
+</footer>
+</body>
+</html>

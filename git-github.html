@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git وGitHub وإدارة الكود بالعربي | طريق المبرمج</title>
+<meta name="description" content="دليل عملي لـ Git وGitHub بالعربي: الأوامر الأساسية، الفروع Branches، حل التعارضات، Pull Requests، ونشر موقعك على GitHub Pages.">
+<link rel="canonical" href="https://hazambhaa-sudo.github.io/git-github.html">
+<meta property="og:title" content="Git وGitHub وإدارة الكود بالعربي | طريق المبرمج">
+<meta property="og:description" content="دليل عملي لـ Git وGitHub بالعربي: الأوامر الأساسية، الفروع Branches، حل التعارضات، Pull Requests، ونشر موقعك على GitHub Pages.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hazambhaa-sudo.github.io/git-github.html">
+<meta property="og:locale" content="ar_AR">
+<style>
+:root{
+  --brand:#0b7a66;
+  --brand-dark:#085c4d;
+  --brand-soft:#eaf6f3;
+  --bg:#f7faf9;
+  --card:#ffffff;
+  --text:#162421;
+  --muted:#516460;
+  --border:#dce7e4;
+  --code-bg:#0f1f1c;
+  --code-text:#dcf5ef;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.95;
+  font-size:17px;
+}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  max-width:980px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.brand{
+  font-weight:700;
+  font-size:1.15rem;
+  color:var(--brand-dark);
+}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.95rem}
+nav a{color:var(--text);font-weight:500}
+nav a:hover{color:var(--brand);text-decoration:none}
+nav a.cta{
+  background:var(--brand);
+  color:#fff;
+  padding:6px 14px;
+  border-radius:8px;
+}
+nav a.cta:hover{background:var(--brand-dark)}
+.container{
+  max-width:880px;
+  margin:28px auto;
+  padding:0 18px;
+}
+.hero{
+  background:linear-gradient(135deg,#0b7a66,#0d594b);
+  color:#fff;
+  padding:36px 26px;
+  border-radius:16px;
+  margin-bottom:28px;
+}
+.hero h1{margin:0 0 10px;font-size:2rem;line-height:1.4;color:#fff}
+.hero p{margin:0 0 18px;opacity:.95;max-width:660px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;
+  padding:10px 20px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:.95rem;
+}
+.btn-light{background:#fff;color:var(--brand-dark)}
+.btn-outline{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px 26px;
+  margin-bottom:22px;
+}
+h1{font-size:1.9rem;color:var(--brand-dark);margin-top:0;line-height:1.45}
+h2{font-size:1.35rem;color:var(--brand-dark);margin:26px 0 12px;line-height:1.45}
+h3{font-size:1.1rem;color:var(--text);margin:18px 0 8px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:16px;
+  margin-top:14px;
+}
+.track-card{
+  display:block;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  color:var(--text);
+  transition:border-color .15s,transform .15s;
+}
+.track-card:hover{
+  border-color:var(--brand);
+  transform:translateY(-2px);
+  text-decoration:none;
+}
+.track-card h3{margin:0 0 6px;color:var(--brand-dark);font-size:1.08rem}
+.track-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}
+.track-num{
+  display:inline-block;
+  background:var(--brand-soft);
+  color:var(--brand-dark);
+  font-size:.78rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:99px;
+  margin-bottom:8px;
+}
+.badge-new{
+  background:#fef3c7;
+  color:#92400e;
+  margin-right:6px;
+}
+.toc{
+  background:var(--brand-soft);
+  border:1px solid #cce3dd;
+  border-radius:12px;
+  padding:16px 22px;
+  margin:18px 0 24px;
+}
+.toc h2{margin:0 0 10px;font-size:1.1rem}
+.toc ol{margin:0;padding-right:20px;columns:2;column-gap:24px}
+.toc li{margin-bottom:6px;font-size:.94rem}
+@media(max-width:600px){
+  .toc ol{columns:1}
+  .hero h1{font-size:1.55rem}
+  .panel{padding:18px 16px}
+}
+article{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px 24px;
+  margin-bottom:18px;
+}
+article h2{margin-top:0;color:var(--brand-dark);font-size:1.25rem}
+pre{
+  direction:ltr;
+  text-align:left;
+  background:var(--code-bg);
+  color:var(--code-text);
+  padding:14px 16px;
+  border-radius:10px;
+  overflow-x:auto;
+  font-size:.9rem;
+  line-height:1.6;
+  margin:14px 0;
+}
+code{font-family:Consolas,"Courier New",monospace}
+.lesson-nav{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:26px;
+}
+.lesson-nav a{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:600;
+  color:var(--brand-dark);
+}
+.lesson-nav a:hover{border-color:var(--brand);text-decoration:none}
+.rating-box{
+  background:var(--brand-soft);
+  border:1px solid #cce3dd;
+  border-radius:14px;
+  padding:22px 24px;
+  margin-top:26px;
+}
+.rating-box h2{margin-top:0;font-size:1.25rem}
+.site-footer{
+  background:#fff;
+  border-top:1px solid var(--border);
+  margin-top:44px;
+  padding:24px 18px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.9rem;
+}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:10px}
+input,select,textarea{
+  font-family:inherit;
+  font-size:1rem;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:#fff;
+  color:var(--text);
+}
+button{
+  background:var(--brand);
+  color:#fff;
+  border:0;
+  padding:10px 22px;
+  border-radius:8px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+}
+button:hover{background:var(--brand-dark)}
+.muted{color:var(--muted);font-size:.92rem}
+.breadcrumb{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "Git وGitHub", "description": "دليل عملي لـ Git وGitHub بالعربي: الأوامر الأساسية، الفروع Branches، حل التعارضات، Pull Requests، ونشر موقعك على GitHub Pages.", "inLanguage": "ar", "url": "https://hazambhaa-sudo.github.io/git-github.html", "provider": {"@type": "Organization", "name": "طريق المبرمج", "url": "https://hazambhaa-sudo.github.io"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://hazambhaa-sudo.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Git وGitHub", "item": "https://hazambhaa-sudo.github.io/git-github.html"}]}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641302634578063" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">طريق المبرمج</a>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="/">الرئيسية</a>
+      <a href="/basics.html">الأساسيات</a>
+      <a href="/python.html">Python</a>
+      <a href="/web.html">الويب</a>
+      <a href="/databases.html">قواعد البيانات</a>
+      <a href="/about.html">عن الموقع</a>
+      <a href="/contact.html">اتصل بنا</a>
+      <a class="cta" href="/tareek-elmobarmeg/" rel="nofollow">التطبيق التفاعلي</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+<div class="breadcrumb"><a href="/">الرئيسية</a> ← Git وGitHub وإدارة الكود</div><section class="panel"><h1>Git وGitHub وإدارة الكود</h1><p>تخيل إنك عدّلت في مشروعك وبوّظت حاجة ومش فاكر كانت شغالة إزاي امبارح. Git بيحل المشكلة دي نهائيًا، وGitHub بيخليك تحفظ شغلك وتشاركه وتعرضه للعالم.</p></section><section class="toc"><h2>محتويات المسار (16 درسًا)</h2><ol><li><a href="#c0">الفرق بين Git وGitHub</a></li><li><a href="#c1">بداية مشروع جديد (git init)</a></li><li><a href="#c2">فكرة Staging وCommit</a></li><li><a href="#c3">كتابة رسائل Commit واضحة</a></li><li><a href="#c4">مشاهدة السجل (git log)</a></li><li><a href="#c5">التراجع الآمن عن الأخطاء</a></li><li><a href="#c6">الفروع (Branches)</a></li><li><a href="#c7">الدمج (Merge) وحل التعارضات</a></li><li><a href="#c8">ربط جهازك بـ GitHub</a></li><li><a href="#c9">سحب التعديلات (git pull)</a></li><li><a href="#c10">نسخ أي مشروع (git clone)</a></li><li><a href="#c11">ملف .gitignore</a></li><li><a href="#c12">ملف README.md</a></li><li><a href="#c13">Pull Request ومراجعة الكود</a></li><li><a href="#c14">نشر موقع ثابت على GitHub Pages</a></li><li><a href="#c15">تجنب أشهر 3 أخطاء للمبتدئين</a></li></ol></section><article id="c0"><h2>1. الفرق بين Git وGitHub</h2><p>Git هو برنامج بيشتغل على جهازك ويسجل تاريخ التعديلات على الكود. GitHub هو موقع على الإنترنت بترفع عليه مشاريع Git عشان تحفظها وتشتغل عليها مع فريق.</p></article>
+<article id="c1"><h2>2. بداية مشروع جديد (git init)</h2><p>جوه فولدر مشروعك، أمر git init بيحوّل الفولدر لمستودع Git يبدأ يتابع أي ملف تضيفه أو تعدّله.</p><pre><code>git init
+git status</code></pre></article>
+<article id="c2"><h2>3. فكرة Staging وCommit</h2><p>العمل في Git بيمشي في 3 خطوات: تعدّل الملفات، تختار اللي عاوز تحفظه بـ git add، وبعدين تحفظ لقطة (Commit) برسالة واضحة توصف عملت إيه.</p><pre><code>git add index.html
+git commit -m &quot;إضافة صفحة التواصل&quot;</code></pre></article>
+<article id="c3"><h2>4. كتابة رسائل Commit واضحة</h2><p>بدل ما تكتب update أو fix، اكتب رسالة محددة زي &quot;إصلاح خطأ عرض القائمة على الموبايل&quot;. بعد شهر هتشكُر نفسك.</p></article>
+<article id="c4"><h2>5. مشاهدة السجل (git log)</h2><p>تقدر تشوف كل الحفظات السابقة ومين عملها وإمتى بسهولة باستخدام git log.</p><pre><code>git log --oneline -n 10</code></pre></article>
+<article id="c5"><h2>6. التراجع الآمن عن الأخطاء</h2><p>لو عدّلت ملف وعاوز ترجّعه لآخر حفظة، استخدم git restore. ولو عاوز تلغي commit قديم من غير ما تمسح التاريخ استخدم git revert.</p><pre><code>git restore style.css
+git revert &lt;commit-id&gt;</code></pre></article>
+<article id="c6"><h2>7. الفروع (Branches)</h2><p>الفرع بيسمحلك تجرّب ميزة جديدة من غير ما تبوّظ النسخة الأساسية (main). لما الميزة تجهز وتختبرها، بتدمجها في main.</p><pre><code>git checkout -b feature-dark-mode</code></pre></article>
+<article id="c7"><h2>8. الدمج (Merge) وحل التعارضات</h2><p>لو اتنين عدّلوا نفس السطر في ملف واحد، Git بيقف ويقولك في Conflict. بتفتح الملف، تختار الصيغة الصح، وتمسح علامات &lt;&lt;&lt;&lt; و&gt;&gt;&gt;&gt; وبعدين تعمل commit.</p><pre><code>git checkout main
+git merge feature-dark-mode</code></pre></article>
+<article id="c8"><h2>9. ربط جهازك بـ GitHub</h2><p>بعد ما تعمل مستودع جديد على GitHub، بتربطه بالمشروع المحلي وترفع شغلك بـ git push.</p><pre><code>git remote add origin https://github.com/USER/REPO.git
+git push -u origin main</code></pre></article>
+<article id="c9"><h2>10. سحب التعديلات (git pull)</h2><p>لو عدّلت ملف مباشرة من موقع GitHub أو من جهاز تاني، دايمًا نفّذ git pull قبل ما تبدأ شغل جديد عشان تاخد آخر نسخة.</p><pre><code>git pull origin main</code></pre></article>
+<article id="c10"><h2>11. نسخ أي مشروع (git clone)</h2><p>عشان تنزل مشروع كامل بكل تاريخه من GitHub لجهازك، استخدم git clone متبوعًا برابط المستودع.</p><pre><code>git clone https://github.com/USER/REPO.git</code></pre></article>
+<article id="c11"><h2>12. ملف .gitignore</h2><p>ملف نصي بتكتب فيه أسماء الملفات اللي مينفعش تترفع على GitHub، زي node_modules وملفات البيئة السرية .env.</p><pre><code>node_modules/
+.env
+.DS_Store</code></pre></article>
+<article id="c12"><h2>13. ملف README.md</h2><p>أول حاجة الزائر بيشوفها في مستودعك. اكتب فيه فكرة المشروع، إزاي يتشغّل، والأدوات اللي استخدمتها — ده بيخلي بروفايلك احترافي جدًا.</p></article>
+<article id="c13"><h2>14. Pull Request ومراجعة الكود</h2><p>لما تشتغل مع فريق أو تشارك في مشروع مفتوح المصدر، بتبعت Pull Request عشان زمايلك يراجعوا الكود ويدوه ملاحظات قبل ما يندمج في main.</p></article>
+<article id="c14"><h2>15. نشر موقع ثابت على GitHub Pages</h2><p>لو مشروعك ملفات HTML وCSS وJS، تقدر تنشره مجانًا من Settings ثم Pages، وتضيف ملف .nojekyll عشان GitHub يعرض كل الملفات زي ما هي.</p></article>
+<article id="c15"><h2>16. تجنب أشهر 3 أخطاء للمبتدئين</h2><p>1) أوعى ترفع مفاتيح سرية أو كلمات مرور. 2) متشتغلش على نفس الملفات من GitHub ومن الجهاز من غير git pull. 3) اعمل commit صغير وواضح أول بأول بدل ما تسيب شغل أسبوع كله في حفظة واحدة.</p></article>
+<div class="lesson-nav"><a href="/databases.html">→ المسار السابق: قواعد البيانات وSQL</a><a href="/cybersecurity.html">المسار التالي: الأمن السيبراني الأساسي ←</a></div>
+<section class="rating-box" id="rating">
+  <h2>قيّم الصفحة وتواصل معانا</h2>
+  <p>رأيك بيساعدنا نطور الدروس ونصلح أي خطأ بسرعة. اختار تقييمك وابعته مباشرة على بريد الموقع:</p>
+  <form id="rf">
+    <p><label>التقييم:<br>
+      <select id="stars" required style="width:100%;max-width:260px;margin-top:6px">
+        <option value="">اختار عدد النجوم</option>
+        <option value="5">★★★★★ ممتاز</option>
+        <option value="4">★★★★ جيد جدًا</option>
+        <option value="3">★★★ جيد</option>
+        <option value="2">★★ مقبول</option>
+        <option value="1">★ يحتاج تحسين</option>
+      </select>
+    </label></p>
+    <p><label>ملاحظتك أو اقتراحك:<br>
+      <textarea id="op" rows="4" maxlength="600" style="width:100%;margin-top:6px" placeholder="اكتب رأيك في الشرح أو اقترح درس جديد..."></textarea>
+    </label></p>
+    <button type="submit">إرسال التقييم بالبريد</button>
+  </form>
+  <p class="muted" style="margin-top:10px">الزر يفتح برنامج البريد برسالة جاهزة إلى <a href="mailto:hazambhaa@gmail.com"><span dir="ltr">hazambhaa@gmail.com</span></a>، ولو لم يفتح تقدر تراسلنا مباشرة على نفس العنوان.</p>
+</section>
+<script>
+document.getElementById('rf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var s=document.getElementById('stars').value;
+  var b=document.getElementById('op').value;
+  var subj='تقييم طريق المبرمج - Git وGitHub: '+s+' من 5';
+  location.href='mailto:hazambhaa@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b);
+});
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/">الرئيسية</a>
+    <a href="/about.html">عن الموقع</a>
+    <a href="/contact.html">اتصل بنا</a>
+    <a href="/privacy.html">سياسة الخصوصية</a>
+    <a href="/terms.html">شروط الاستخدام</a>
+  </div>
+  <p>طريق المبرمج · تطوير: حازم أحمد بهاء · <a href="mailto:hazambhaa@gmail.com"><span dir="ltr">hazambhaa@gmail.com</span></a></p>
+</footer>
+</body>
+</html>

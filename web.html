@@ -1,7 +1,258 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تصميم المواقع بالعربي | طريق المبرمج</title><meta name="description" content="أي صفحة ويب مبنية على تلات حاجات: HTML للهيكل، و CSS للشكل، و JavaScript للتفاعل. ولما تحتاج تحفظ بيانات بين المستخدمين بتضيف سيرفر وقاعدة بيانات."><style>body{font-family:Tahoma,Arial,sans-serif;max-width:720px;margin:auto;padding:16px;line-height:1.9;background:#fff;color:#14201e}a{color:#0b7a66}nav a{margin-left:14px}pre{direction:ltr;text-align:left;background:#10201d;color:#d9f2ec;padding:12px;border-radius:8px;overflow-x:auto}article{border-top:1px solid #ddd;margin-top:24px}</style>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تصميم المواقع بالعربي | طريق المبرمج</title>
+<meta name="description" content="أي صفحة ويب مبنية على تلات حاجات: HTML للهيكل، و CSS للشكل، و JavaScript للتفاعل. ولما تحتاج تحفظ بيانات بين المستخدمين بتضيف سيرفر وقاعدة بيانات.">
+<link rel="canonical" href="https://hazambhaa-sudo.github.io/web.html">
+<meta property="og:title" content="تصميم المواقع بالعربي | طريق المبرمج">
+<meta property="og:description" content="أي صفحة ويب مبنية على تلات حاجات: HTML للهيكل، و CSS للشكل، و JavaScript للتفاعل. ولما تحتاج تحفظ بيانات بين المستخدمين بتضيف سيرفر وقاعدة بيانات.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hazambhaa-sudo.github.io/web.html">
+<meta property="og:locale" content="ar_AR">
+<style>
+:root{
+  --brand:#0b7a66;
+  --brand-dark:#085c4d;
+  --brand-soft:#eaf6f3;
+  --bg:#f7faf9;
+  --card:#ffffff;
+  --text:#162421;
+  --muted:#516460;
+  --border:#dce7e4;
+  --code-bg:#0f1f1c;
+  --code-text:#dcf5ef;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.95;
+  font-size:17px;
+}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  max-width:980px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.brand{
+  font-weight:700;
+  font-size:1.15rem;
+  color:var(--brand-dark);
+}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.95rem}
+nav a{color:var(--text);font-weight:500}
+nav a:hover{color:var(--brand);text-decoration:none}
+nav a.cta{
+  background:var(--brand);
+  color:#fff;
+  padding:6px 14px;
+  border-radius:8px;
+}
+nav a.cta:hover{background:var(--brand-dark)}
+.container{
+  max-width:880px;
+  margin:28px auto;
+  padding:0 18px;
+}
+.hero{
+  background:linear-gradient(135deg,#0b7a66,#0d594b);
+  color:#fff;
+  padding:36px 26px;
+  border-radius:16px;
+  margin-bottom:28px;
+}
+.hero h1{margin:0 0 10px;font-size:2rem;line-height:1.4;color:#fff}
+.hero p{margin:0 0 18px;opacity:.95;max-width:660px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;
+  padding:10px 20px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:.95rem;
+}
+.btn-light{background:#fff;color:var(--brand-dark)}
+.btn-outline{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px 26px;
+  margin-bottom:22px;
+}
+h1{font-size:1.9rem;color:var(--brand-dark);margin-top:0;line-height:1.45}
+h2{font-size:1.35rem;color:var(--brand-dark);margin:26px 0 12px;line-height:1.45}
+h3{font-size:1.1rem;color:var(--text);margin:18px 0 8px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:16px;
+  margin-top:14px;
+}
+.track-card{
+  display:block;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  color:var(--text);
+  transition:border-color .15s,transform .15s;
+}
+.track-card:hover{
+  border-color:var(--brand);
+  transform:translateY(-2px);
+  text-decoration:none;
+}
+.track-card h3{margin:0 0 6px;color:var(--brand-dark);font-size:1.08rem}
+.track-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}
+.track-num{
+  display:inline-block;
+  background:var(--brand-soft);
+  color:var(--brand-dark);
+  font-size:.78rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:99px;
+  margin-bottom:8px;
+}
+.badge-new{
+  background:#fef3c7;
+  color:#92400e;
+  margin-right:6px;
+}
+.toc{
+  background:var(--brand-soft);
+  border:1px solid #cce3dd;
+  border-radius:12px;
+  padding:16px 22px;
+  margin:18px 0 24px;
+}
+.toc h2{margin:0 0 10px;font-size:1.1rem}
+.toc ol{margin:0;padding-right:20px;columns:2;column-gap:24px}
+.toc li{margin-bottom:6px;font-size:.94rem}
+@media(max-width:600px){
+  .toc ol{columns:1}
+  .hero h1{font-size:1.55rem}
+  .panel{padding:18px 16px}
+}
+article{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px 24px;
+  margin-bottom:18px;
+}
+article h2{margin-top:0;color:var(--brand-dark);font-size:1.25rem}
+pre{
+  direction:ltr;
+  text-align:left;
+  background:var(--code-bg);
+  color:var(--code-text);
+  padding:14px 16px;
+  border-radius:10px;
+  overflow-x:auto;
+  font-size:.9rem;
+  line-height:1.6;
+  margin:14px 0;
+}
+code{font-family:Consolas,"Courier New",monospace}
+.lesson-nav{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:26px;
+}
+.lesson-nav a{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:600;
+  color:var(--brand-dark);
+}
+.lesson-nav a:hover{border-color:var(--brand);text-decoration:none}
+.rating-box{
+  background:var(--brand-soft);
+  border:1px solid #cce3dd;
+  border-radius:14px;
+  padding:22px 24px;
+  margin-top:26px;
+}
+.rating-box h2{margin-top:0;font-size:1.25rem}
+.site-footer{
+  background:#fff;
+  border-top:1px solid var(--border);
+  margin-top:44px;
+  padding:24px 18px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.9rem;
+}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:10px}
+input,select,textarea{
+  font-family:inherit;
+  font-size:1rem;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:#fff;
+  color:var(--text);
+}
+button{
+  background:var(--brand);
+  color:#fff;
+  border:0;
+  padding:10px 22px;
+  border-radius:8px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+}
+button:hover{background:var(--brand-dark)}
+.muted{color:var(--muted);font-size:.92rem}
+.breadcrumb{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "تصميم المواقع", "description": "أي صفحة ويب مبنية على تلات حاجات: HTML للهيكل، و CSS للشكل، و JavaScript للتفاعل. ولما تحتاج تحفظ بيانات بين المستخدمين بتضيف سيرفر وقاعدة بيانات.", "inLanguage": "ar", "url": "https://hazambhaa-sudo.github.io/web.html", "provider": {"@type": "Organization", "name": "طريق المبرمج", "url": "https://hazambhaa-sudo.github.io"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://hazambhaa-sudo.github.io/"}, {"@type": "ListItem", "position": 2, "name": "تصميم المواقع", "item": "https://hazambhaa-sudo.github.io/web.html"}]}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641302634578063" crossorigin="anonymous"></script>
-</head><body><nav><a href="/">الرئيسية</a><a href="/about.html">عن الموقع</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/tareek-elmobarmeg/">التطبيق التفاعلي</a></nav><main><h1>تصميم المواقع</h1><p>أي صفحة ويب مبنية على تلات حاجات: HTML للهيكل، و CSS للشكل، و JavaScript للتفاعل. ولما تحتاج تحفظ بيانات بين المستخدمين بتضيف سيرفر وقاعدة بيانات.</p><p>ذاكرها إزاي: ابدأ بصفحة عن نفسك، وبعدين خليها تظبط على الموبايل، وبعدين ضيف زرار بيعمل حاجة. انشرها وابعت الرابط لحد يجربها.</p><p>غلطة منتشرة: البدء بإطار عمل زي React قبل فهم JavaScript و DOM.</p><h2>الدروس</h2><ol><li><a href="#c0">HTML</a></li><li><a href="#c1">CSS والتصميم المتجاوب</a></li><li><a href="#c2">JavaScript في الصفحة</a></li><li><a href="#c3">السيرفر والـ API والأمان</a></li><li><a href="#c4">النماذج والتحقق</a></li><li><a href="#c5">نشر الموقع</a></li><li><a href="#c6">وسوم المعنى</a></li><li><a href="#c7">الصور والوسائط</a></li><li><a href="#c8">Box model</a></li><li><a href="#c9">Grid</a></li><li><a href="#c10">DOM</a></li><li><a href="#c11">تخزين المتصفح</a></li><li><a href="#c12">إمكانية الوصول</a></li><li><a href="#c13">Framework زي React</a></li><li><a href="#c14">الجلسات وتسجيل الدخول</a></li><li><a href="#c15">هجوم XSS و CSRF</a></li></ol><article id="c0"><h2>HTML</h2><p>المستوى: مبتدئ</p><p>HTML هيكل الصفحة: عناوين وفقرات وصور وروابط.</p><p>فكر في HTML كإنها فهرس المحتوى. كل وسم بيتفتح غالبًا محتاج يتقفل. حط عنوان رئيسي واحد واضح وبعده عناوين فرعية بالترتيب. افتح أدوات المطور في المتصفح وشوف هيكل أي صفحة.</p><pre>&lt;h1&gt;متجري&lt;/h1&gt;
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">طريق المبرمج</a>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="/">الرئيسية</a>
+      <a href="/basics.html">الأساسيات</a>
+      <a href="/python.html">Python</a>
+      <a href="/web.html">الويب</a>
+      <a href="/databases.html">قواعد البيانات</a>
+      <a href="/about.html">عن الموقع</a>
+      <a href="/contact.html">اتصل بنا</a>
+      <a class="cta" href="/tareek-elmobarmeg/" rel="nofollow">التطبيق التفاعلي</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+<div class="breadcrumb"><a href="/">الرئيسية</a> ← تصميم المواقع</div><section class="panel"><h1>تصميم المواقع</h1><p>أي صفحة ويب مبنية على تلات حاجات: HTML للهيكل، و CSS للشكل، و JavaScript للتفاعل. ولما تحتاج تحفظ بيانات بين المستخدمين بتضيف سيرفر وقاعدة بيانات.</p><p>ذاكرها إزاي: ابدأ بصفحة عن نفسك، وبعدين خليها تظبط على الموبايل، وبعدين ضيف زرار بيعمل حاجة. انشرها وابعت الرابط لحد يجربها.</p><p>غلطة منتشرة: البدء بإطار عمل زي React قبل فهم JavaScript و DOM.</p></section><section class="toc"><h2>محتويات المسار (16 درسًا)</h2><ol><li><a href="#c0">HTML</a></li><li><a href="#c1">CSS والتصميم المتجاوب</a></li><li><a href="#c2">JavaScript في الصفحة</a></li><li><a href="#c3">السيرفر والـ API والأمان</a></li><li><a href="#c4">النماذج والتحقق</a></li><li><a href="#c5">نشر الموقع</a></li><li><a href="#c6">وسوم المعنى</a></li><li><a href="#c7">الصور والوسائط</a></li><li><a href="#c8">Box model</a></li><li><a href="#c9">Grid</a></li><li><a href="#c10">DOM</a></li><li><a href="#c11">تخزين المتصفح</a></li><li><a href="#c12">إمكانية الوصول</a></li><li><a href="#c13">Framework زي React</a></li><li><a href="#c14">الجلسات وتسجيل الدخول</a></li><li><a href="#c15">هجوم XSS و CSRF</a></li></ol></section><article id="c0"><h2>HTML</h2><p>المستوى: مبتدئ</p><p>HTML هيكل الصفحة: عناوين وفقرات وصور وروابط.</p><p>فكر في HTML كإنها فهرس المحتوى. كل وسم بيتفتح غالبًا محتاج يتقفل. حط عنوان رئيسي واحد واضح وبعده عناوين فرعية بالترتيب. افتح أدوات المطور في المتصفح وشوف هيكل أي صفحة.</p><pre>&lt;h1&gt;متجري&lt;/h1&gt;
 &lt;p&gt;أهلا بيكم&lt;/p&gt;
 &lt;a href=&quot;https://example.com&quot;&gt;تواصل&lt;/a&gt;</pre><h3>راجع نفسك</h3><ul><li>HTML مسؤولة عن: <strong>هيكل الصفحة</strong></li><li>وسم الرابط: <strong>a</strong></li><li>h1 معناها: <strong>عنوان رئيسي</strong></li></ul></article><article id="c1"><h2>CSS والتصميم المتجاوب</h2><p>المستوى: متوسط</p><p>CSS للشكل. flex و grid للتخطيط، و media query للموبايل.</p><p>لو تنسيقين متعارضين، الأكثر تحديدًا بيكسب، وبعده الأخير. صمم للموبايل الأول وبعدين وسع للشاشات الكبيرة. واستخدم وحدات نسبية زي rem و % بدل أرقام ثابتة كبيرة.</p><pre>.cards { display: flex; gap: 12px; }
 @media (max-width: 600px) {
@@ -21,4 +272,49 @@ git push</pre><h3>راجع نفسك</h3><ul><li>git push بتعمل: <strong>ت�
   &lt;h1&gt;العنوان&lt;/h1&gt;
 &lt;/main&gt;</pre><h3>راجع نفسك</h3><ul><li>nav لـ: <strong>روابط التنقل</strong></li><li>الوسوم الدلالية بتفيد: <strong>قارئ الشاشة</strong></li><li>المحتوى الأساسي في: <strong>main</strong></li></ul></article><article id="c7"><h2>الصور والوسائط</h2><p>المستوى: مبتدئ</p><p>alt بيوصف الصورة، وصغّر حجم الصور عشان السرعة.</p><p>حدد width و height للصورة عشان الصفحة متنطش وهي بتحمل. استخدم loading=&quot;lazy&quot; للصور البعيدة عن أول الشاشة. ولو الصورة للزينة بس خلي alt فاضي.</p><pre>&lt;img src=&quot;a.webp&quot; alt=&quot;منتج&quot;&gt;</pre><h3>راجع نفسك</h3><ul><li>alt: <strong>وصف بديل</strong></li><li>صيغة خفيفة للويب: <strong>WebP</strong></li><li>الصورة الكبيرة: <strong>تبطأ الصفحة</strong></li></ul></article><article id="c8"><h2>Box model</h2><p>المستوى: مبتدئ</p><p>كل عنصر صندوق: محتوى و padding و border و margin.</p><p>لما عنصر يطلع أعرض من المتوقع، السبب غالبًا الحشو والحدود بتتجمع على العرض. افتح أدوات المطور وهتشوف الصندوق بالألوان. والمسافات الرأسية بين الفقرات ممكن تندمج مع بعض.</p><pre>.box { box-sizing: border-box; padding: 8px; }</pre><h3>راجع نفسك</h3><ul><li>padding: <strong>مسافة جوه</strong></li><li>margin: <strong>مسافة بره</strong></li><li>border-box بيخلي العرض: <strong>يشمل الحشو والحدود</strong></li></ul></article><article id="c9"><h2>Grid</h2><p>المستوى: متوسط</p><p>Grid لتخطيط صفوف وأعمدة.</p><p>استخدم Grid للتخطيط في اتجاهين، و Flexbox لصف أو عمود. repeat(auto-fill, minmax(150px, 1fr)) بتعمل كروت تتوزع لوحدها حسب العرض من غير media query.</p><pre>.g { display:grid; grid-template-columns: repeat(3, 1fr); }</pre><h3>راجع نفسك</h3><ul><li>المثال يعمل: <strong>3 أعمدة</strong></li><li>1fr: <strong>حصة من المساحة</strong></li><li>gap: <strong>مسافة بين الخلايا</strong></li></ul></article><article id="c10"><h2>DOM</h2><p>المستوى: متوسط</p><p>المتصفح بيحول الصفحة لشجرة عناصر تقدر تعدلها.</p><p>لما تعرض كلام كتبه مستخدم استخدم textContent. ولو هتضيف مئات العناصر جهزهم الأول وضيفهم مرة واحدة. وبدل ما تحط مستمع على كل زرار، حط واحد على العنصر الأب.</p><pre>document.querySelector(&quot;h1&quot;).textContent = &quot;جديد&quot;;</pre><h3>راجع نفسك</h3><ul><li>DOM هو: <strong>تمثيل الصفحة كشجرة</strong></li><li>textContent أأمن من innerHTML لأنه: <strong>مبينفذش HTML</strong></li><li>createElement بتعمل: <strong>عنصر جديد</strong></li></ul></article><article id="c11"><h2>تخزين المتصفح</h2><p>المستوى: متوسط</p><p>localStorage بيحفظ نصوص على الجهاز. متحطش فيه أسرار.</p><p>localStorage بتخزن نصوص، فحول الكائنات بـ JSON.stringify ورجعها بـ JSON.parse. المستخدم ممكن يمسحها أو يعدلها، فمتعتمدش عليها في حاجة مهمة، وحط القراءة جوه try.</p><pre>localStorage.setItem(&quot;theme&quot;, &quot;dark&quot;);</pre><h3>راجع نفسك</h3><ul><li>localStorage بيحفظ: <strong>على جهاز المستخدم</strong></li><li>القيم فيه: <strong>نصوص</strong></li><li>كلمة السر فيه: <strong>فكرة وحشة</strong></li></ul></article><article id="c12"><h2>إمكانية الوصول</h2><p>المستوى: متقدم</p><p>تباين كويس، وتنقل بالكيبورد، ونصوص بديلة.</p><p>جرب موقعك بزرار Tab بس: تقدر توصل لكل حاجة؟ شايف إنت واقف فين؟ متعتمدش على اللون لوحده في توصيل المعنى، وضيف نص أو علامة معاه.</p><h3>راجع نفسك</h3><ul><li>التباين الضعيف: <strong>يصعب القراءة</strong></li><li>الموقع لازم يشتغل بـ: <strong>الكيبورد كمان</strong></li><li>label بتربط: <strong>اسم بخانة</strong></li></ul></article><article id="c13"><h2>Framework زي React</h2><p>المستوى: متقدم</p><p>React بتبني الواجهة من مكونات، ولما الحالة تتغير الشاشة تتحدث.</p><p>في React مبتعدلش الشاشة بإيدك، بتغير الحالة وهو يعيد الرسم. متعدلش المصفوفة في مكانها، اعمل نسخة جديدة. وكل عنصر في قائمة محتاج key ثابت.</p><pre>function Hi({ name }) {
   return &lt;h1&gt;أهلا {name}&lt;/h1&gt;;
-}</pre><h3>راجع نفسك</h3><ul><li>المكون هو: <strong>جزء واجهة قابل لإعادة الاستخدام</strong></li><li>props: <strong>بيانات داخلة للمكون</strong></li><li>useState لـ: <strong>الحالة</strong></li></ul></article><article id="c14"><h2>الجلسات وتسجيل الدخول</h2><p>المستوى: احتراف</p><p>كلمة السر تتحفظ Hash، والكوكي يبقى HttpOnly و Secure.</p><p>متخترعش نظام تسجيل دخول من الصفر في مشروع حقيقي، استخدم مكتبة موثوقة. اقفل المحاولات المتكررة، وخلي الجلسة ليها مدة، ورسالة الخطأ متقولش هل الإيميل موجود ولا لأ.</p><h3>راجع نفسك</h3><ul><li>كلمة السر في القاعدة: <strong>Hash</strong></li><li>HttpOnly بيمنع: <strong>JavaScript من قراءة الكوكي</strong></li><li>Authorization معناها: <strong>الصلاحيات</strong></li></ul></article><article id="c15"><h2>هجوم XSS و CSRF</h2><p>المستوى: احتراف</p><p>XSS حقن سكربت في الصفحة، و CSRF طلب مزور باسم المستخدم. نظّف المخرجات واستخدم CSP و SameSite.</p><p>XSS بيحصل لما كلام المستخدم يتنفذ ككود، و CSRF لما موقع تاني يبعت طلب بجلسة المستخدم. الحماية طبقات: ترميز المخرجات، وسياسة CSP، وكوكي SameSite، ورمز تحقق في العمليات المهمة.</p><h3>راجع نفسك</h3><ul><li>XSS هو: <strong>حقن سكربت</strong></li><li>CSP بتقيد: <strong>مصادر السكربتات</strong></li><li>SameSite بيساعد ضد: <strong>CSRF</strong></li></ul></article></main><hr><p>طريق المبرمج · حازم أحمد بهاء · <span dir="ltr">hazambhaa@gmail.com</span></p></body></html>
+}</pre><h3>راجع نفسك</h3><ul><li>المكون هو: <strong>جزء واجهة قابل لإعادة الاستخدام</strong></li><li>props: <strong>بيانات داخلة للمكون</strong></li><li>useState لـ: <strong>الحالة</strong></li></ul></article><article id="c14"><h2>الجلسات وتسجيل الدخول</h2><p>المستوى: احتراف</p><p>كلمة السر تتحفظ Hash، والكوكي يبقى HttpOnly و Secure.</p><p>متخترعش نظام تسجيل دخول من الصفر في مشروع حقيقي، استخدم مكتبة موثوقة. اقفل المحاولات المتكررة، وخلي الجلسة ليها مدة، ورسالة الخطأ متقولش هل الإيميل موجود ولا لأ.</p><h3>راجع نفسك</h3><ul><li>كلمة السر في القاعدة: <strong>Hash</strong></li><li>HttpOnly بيمنع: <strong>JavaScript من قراءة الكوكي</strong></li><li>Authorization معناها: <strong>الصلاحيات</strong></li></ul></article><article id="c15"><h2>هجوم XSS و CSRF</h2><p>المستوى: احتراف</p><p>XSS حقن سكربت في الصفحة، و CSRF طلب مزور باسم المستخدم. نظّف المخرجات واستخدم CSP و SameSite.</p><p>XSS بيحصل لما كلام المستخدم يتنفذ ككود، و CSRF لما موقع تاني يبعت طلب بجلسة المستخدم. الحماية طبقات: ترميز المخرجات، وسياسة CSP، وكوكي SameSite، ورمز تحقق في العمليات المهمة.</p><h3>راجع نفسك</h3><ul><li>XSS هو: <strong>حقن سكربت</strong></li><li>CSP بتقيد: <strong>مصادر السكربتات</strong></li><li>SameSite بيساعد ضد: <strong>CSRF</strong></li></ul></article>
+<div class="lesson-nav"><a href="/python.html">→ المسار السابق: لغة Python</a><a href="/mobile.html">المسار التالي: تطبيقات الموبايل ←</a></div>
+<section class="rating-box" id="rating">
+  <h2>قيّم الصفحة وتواصل معانا</h2>
+  <p>رأيك بيساعدنا نطور الدروس ونصلح أي خطأ بسرعة. اختار تقييمك وابعته مباشرة على بريد الموقع:</p>
+  <form id="rf">
+    <p><label>التقييم:<br>
+      <select id="stars" required style="width:100%;max-width:260px;margin-top:6px">
+        <option value="">اختار عدد النجوم</option>
+        <option value="5">★★★★★ ممتاز</option>
+        <option value="4">★★★★ جيد جدًا</option>
+        <option value="3">★★★ جيد</option>
+        <option value="2">★★ مقبول</option>
+        <option value="1">★ يحتاج تحسين</option>
+      </select>
+    </label></p>
+    <p><label>ملاحظتك أو اقتراحك:<br>
+      <textarea id="op" rows="4" maxlength="600" style="width:100%;margin-top:6px" placeholder="اكتب رأيك في الشرح أو اقترح درس جديد..."></textarea>
+    </label></p>
+    <button type="submit">إرسال التقييم بالبريد</button>
+  </form>
+  <p class="muted" style="margin-top:10px">الزر يفتح برنامج البريد برسالة جاهزة إلى <a href="mailto:hazambhaa@gmail.com"><span dir="ltr">hazambhaa@gmail.com</span></a>، ولو لم يفتح تقدر تراسلنا مباشرة على نفس العنوان.</p>
+</section>
+<script>
+document.getElementById('rf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var s=document.getElementById('stars').value;
+  var b=document.getElementById('op').value;
+  var subj='تقييم طريق المبرمج - تصميم المواقع: '+s+' من 5';
+  location.href='mailto:hazambhaa@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b);
+});
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/">الرئيسية</a>
+    <a href="/about.html">عن الموقع</a>
+    <a href="/contact.html">اتصل بنا</a>
+    <a href="/privacy.html">سياسة الخصوصية</a>
+    <a href="/terms.html">شروط الاستخدام</a>
+  </div>
+  <p>طريق المبرمج · تطوير: حازم أحمد بهاء · <a href="mailto:hazambhaa@gmail.com"><span dir="ltr">hazambhaa@gmail.com</span></a></p>
+</footer>
+</body>
+</html>

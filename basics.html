@@ -1,7 +1,258 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أساسيات البرمجة بالعربي | طريق المبرمج</title><meta name="description" content="أساسيات البرمجة هي اللي بتفضل معاك مهما غيرت اللغة. المتغيرات والشروط والحلقات والدوال موجودة في كل لغة تقريبًا، والفرق في طريقة الكتابة."><style>body{font-family:Tahoma,Arial,sans-serif;max-width:720px;margin:auto;padding:16px;line-height:1.9;background:#fff;color:#14201e}a{color:#0b7a66}nav a{margin-left:14px}pre{direction:ltr;text-align:left;background:#10201d;color:#d9f2ec;padding:12px;border-radius:8px;overflow-x:auto}article{border-top:1px solid #ddd;margin-top:24px}</style>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أساسيات البرمجة بالعربي | طريق المبرمج</title>
+<meta name="description" content="أساسيات البرمجة هي اللي بتفضل معاك مهما غيرت اللغة. المتغيرات والشروط والحلقات والدوال موجودة في كل لغة تقريبًا، والفرق في طريقة الكتابة.">
+<link rel="canonical" href="https://hazambhaa-sudo.github.io/basics.html">
+<meta property="og:title" content="أساسيات البرمجة بالعربي | طريق المبرمج">
+<meta property="og:description" content="أساسيات البرمجة هي اللي بتفضل معاك مهما غيرت اللغة. المتغيرات والشروط والحلقات والدوال موجودة في كل لغة تقريبًا، والفرق في طريقة الكتابة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hazambhaa-sudo.github.io/basics.html">
+<meta property="og:locale" content="ar_AR">
+<style>
+:root{
+  --brand:#0b7a66;
+  --brand-dark:#085c4d;
+  --brand-soft:#eaf6f3;
+  --bg:#f7faf9;
+  --card:#ffffff;
+  --text:#162421;
+  --muted:#516460;
+  --border:#dce7e4;
+  --code-bg:#0f1f1c;
+  --code-text:#dcf5ef;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.95;
+  font-size:17px;
+}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  max-width:980px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.brand{
+  font-weight:700;
+  font-size:1.15rem;
+  color:var(--brand-dark);
+}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.95rem}
+nav a{color:var(--text);font-weight:500}
+nav a:hover{color:var(--brand);text-decoration:none}
+nav a.cta{
+  background:var(--brand);
+  color:#fff;
+  padding:6px 14px;
+  border-radius:8px;
+}
+nav a.cta:hover{background:var(--brand-dark)}
+.container{
+  max-width:880px;
+  margin:28px auto;
+  padding:0 18px;
+}
+.hero{
+  background:linear-gradient(135deg,#0b7a66,#0d594b);
+  color:#fff;
+  padding:36px 26px;
+  border-radius:16px;
+  margin-bottom:28px;
+}
+.hero h1{margin:0 0 10px;font-size:2rem;line-height:1.4;color:#fff}
+.hero p{margin:0 0 18px;opacity:.95;max-width:660px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;
+  padding:10px 20px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:.95rem;
+}
+.btn-light{background:#fff;color:var(--brand-dark)}
+.btn-outline{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px 26px;
+  margin-bottom:22px;
+}
+h1{font-size:1.9rem;color:var(--brand-dark);margin-top:0;line-height:1.45}
+h2{font-size:1.35rem;color:var(--brand-dark);margin:26px 0 12px;line-height:1.45}
+h3{font-size:1.1rem;color:var(--text);margin:18px 0 8px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:16px;
+  margin-top:14px;
+}
+.track-card{
+  display:block;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  color:var(--text);
+  transition:border-color .15s,transform .15s;
+}
+.track-card:hover{
+  border-color:var(--brand);
+  transform:translateY(-2px);
+  text-decoration:none;
+}
+.track-card h3{margin:0 0 6px;color:var(--brand-dark);font-size:1.08rem}
+.track-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}
+.track-num{
+  display:inline-block;
+  background:var(--brand-soft);
+  color:var(--brand-dark);
+  font-size:.78rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:99px;
+  margin-bottom:8px;
+}
+.badge-new{
+  background:#fef3c7;
+  color:#92400e;
+  margin-right:6px;
+}
+.toc{
+  background:var(--brand-soft);
+  border:1px solid #cce3dd;
+  border-radius:12px;
+  padding:16px 22px;
+  margin:18px 0 24px;
+}
+.toc h2{margin:0 0 10px;font-size:1.1rem}
+.toc ol{margin:0;padding-right:20px;columns:2;column-gap:24px}
+.toc li{margin-bottom:6px;font-size:.94rem}
+@media(max-width:600px){
+  .toc ol{columns:1}
+  .hero h1{font-size:1.55rem}
+  .panel{padding:18px 16px}
+}
+article{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px 24px;
+  margin-bottom:18px;
+}
+article h2{margin-top:0;color:var(--brand-dark);font-size:1.25rem}
+pre{
+  direction:ltr;
+  text-align:left;
+  background:var(--code-bg);
+  color:var(--code-text);
+  padding:14px 16px;
+  border-radius:10px;
+  overflow-x:auto;
+  font-size:.9rem;
+  line-height:1.6;
+  margin:14px 0;
+}
+code{font-family:Consolas,"Courier New",monospace}
+.lesson-nav{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:26px;
+}
+.lesson-nav a{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:600;
+  color:var(--brand-dark);
+}
+.lesson-nav a:hover{border-color:var(--brand);text-decoration:none}
+.rating-box{
+  background:var(--brand-soft);
+  border:1px solid #cce3dd;
+  border-radius:14px;
+  padding:22px 24px;
+  margin-top:26px;
+}
+.rating-box h2{margin-top:0;font-size:1.25rem}
+.site-footer{
+  background:#fff;
+  border-top:1px solid var(--border);
+  margin-top:44px;
+  padding:24px 18px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.9rem;
+}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:10px}
+input,select,textarea{
+  font-family:inherit;
+  font-size:1rem;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:#fff;
+  color:var(--text);
+}
+button{
+  background:var(--brand);
+  color:#fff;
+  border:0;
+  padding:10px 22px;
+  border-radius:8px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+}
+button:hover{background:var(--brand-dark)}
+.muted{color:var(--muted);font-size:.92rem}
+.breadcrumb{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "أساسيات البرمجة", "description": "أساسيات البرمجة هي اللي بتفضل معاك مهما غيرت اللغة. المتغيرات والشروط والحلقات والدوال موجودة في كل لغة تقريبًا، والفرق في طريقة الكتابة.", "inLanguage": "ar", "url": "https://hazambhaa-sudo.github.io/basics.html", "provider": {"@type": "Organization", "name": "طريق المبرمج", "url": "https://hazambhaa-sudo.github.io"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://hazambhaa-sudo.github.io/"}, {"@type": "ListItem", "position": 2, "name": "أساسيات البرمجة", "item": "https://hazambhaa-sudo.github.io/basics.html"}]}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641302634578063" crossorigin="anonymous"></script>
-</head><body><nav><a href="/">الرئيسية</a><a href="/about.html">عن الموقع</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/tareek-elmobarmeg/">التطبيق التفاعلي</a></nav><main><h1>أساسيات البرمجة</h1><p>أساسيات البرمجة هي اللي بتفضل معاك مهما غيرت اللغة. المتغيرات والشروط والحلقات والدوال موجودة في كل لغة تقريبًا، والفرق في طريقة الكتابة.</p><p>ذاكرها إزاي: اكتب كل مثال بإيدك، وتوقّع الناتج قبل ما تشغله، وبعدين غيّر رقم أو شرط وشوف اتأثر إيه. لو النتيجة غير توقعك، دي أهم لحظة في التعلم.</p><p>غلطة منتشرة: الانتقال بين دروس كتير من غير تطبيق. بعد كل 4 فصول اعمل برنامج صغير من دماغك، زي حساب فاتورة أو متوسط درجات.</p><h2>الدروس</h2><ol><li><a href="#c0">يعني إيه برمجة</a></li><li><a href="#c1">المتغيرات وأنواع البيانات</a></li><li><a href="#c2">الشروط والتكرار</a></li><li><a href="#c3">الدوال والمصفوفات</a></li><li><a href="#c4">الكائنات Objects</a></li><li><a href="#c5">الأخطاء وتصحيحها</a></li><li><a href="#c6">المعاملات</a></li><li><a href="#c7">النصوص</a></li><li><a href="#c8">المدخلات والتحقق</a></li><li><a href="#c9">النطاق Scope</a></li><li><a href="#c10">الدوال العليا</a></li><li><a href="#c11">العودية Recursion</a></li><li><a href="#c12">تعقيد الخوارزميات</a></li><li><a href="#c13">الترتيب</a></li><li><a href="#c14">البرمجة غير المتزامنة</a></li><li><a href="#c15">كتابة كود نظيف</a></li></ol><article id="c0"><h2>يعني إيه برمجة</h2><p>المستوى: مبتدئ</p><p>البرنامج خطوات واضحة بينفذها الكمبيوتر بالترتيب. قبل ما تكتب كود، اكتب الخطوات بالعربي (خوارزمية).</p><p>كل برنامج تقريبًا: مدخلات، معالجة، مخرجات.</p><p>قبل ما تفتح المحرر، جرّب تكتب خطوات عمل كوباية شاي بالترتيب. هتلاحظ إن أي خطوة ناقصة بتبوظ النتيجة، وده بالظبط اللي بيحصل مع الكمبيوتر لأنه مبيخمنش قصدك. في البرامج الحقيقية اسأل نفسك: إيه اللي داخل؟ إيه اللي خارج؟ ولو المدخل غلط يحصل إيه؟</p><pre>اقرأ السعر
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">طريق المبرمج</a>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="/">الرئيسية</a>
+      <a href="/basics.html">الأساسيات</a>
+      <a href="/python.html">Python</a>
+      <a href="/web.html">الويب</a>
+      <a href="/databases.html">قواعد البيانات</a>
+      <a href="/about.html">عن الموقع</a>
+      <a href="/contact.html">اتصل بنا</a>
+      <a class="cta" href="/tareek-elmobarmeg/" rel="nofollow">التطبيق التفاعلي</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+<div class="breadcrumb"><a href="/">الرئيسية</a> ← أساسيات البرمجة</div><section class="panel"><h1>أساسيات البرمجة</h1><p>أساسيات البرمجة هي اللي بتفضل معاك مهما غيرت اللغة. المتغيرات والشروط والحلقات والدوال موجودة في كل لغة تقريبًا، والفرق في طريقة الكتابة.</p><p>ذاكرها إزاي: اكتب كل مثال بإيدك، وتوقّع الناتج قبل ما تشغله، وبعدين غيّر رقم أو شرط وشوف اتأثر إيه. لو النتيجة غير توقعك، دي أهم لحظة في التعلم.</p><p>غلطة منتشرة: الانتقال بين دروس كتير من غير تطبيق. بعد كل 4 فصول اعمل برنامج صغير من دماغك، زي حساب فاتورة أو متوسط درجات.</p></section><section class="toc"><h2>محتويات المسار (16 درسًا)</h2><ol><li><a href="#c0">يعني إيه برمجة</a></li><li><a href="#c1">المتغيرات وأنواع البيانات</a></li><li><a href="#c2">الشروط والتكرار</a></li><li><a href="#c3">الدوال والمصفوفات</a></li><li><a href="#c4">الكائنات Objects</a></li><li><a href="#c5">الأخطاء وتصحيحها</a></li><li><a href="#c6">المعاملات</a></li><li><a href="#c7">النصوص</a></li><li><a href="#c8">المدخلات والتحقق</a></li><li><a href="#c9">النطاق Scope</a></li><li><a href="#c10">الدوال العليا</a></li><li><a href="#c11">العودية Recursion</a></li><li><a href="#c12">تعقيد الخوارزميات</a></li><li><a href="#c13">الترتيب</a></li><li><a href="#c14">البرمجة غير المتزامنة</a></li><li><a href="#c15">كتابة كود نظيف</a></li></ol></section><article id="c0"><h2>يعني إيه برمجة</h2><p>المستوى: مبتدئ</p><p>البرنامج خطوات واضحة بينفذها الكمبيوتر بالترتيب. قبل ما تكتب كود، اكتب الخطوات بالعربي (خوارزمية).</p><p>كل برنامج تقريبًا: مدخلات، معالجة، مخرجات.</p><p>قبل ما تفتح المحرر، جرّب تكتب خطوات عمل كوباية شاي بالترتيب. هتلاحظ إن أي خطوة ناقصة بتبوظ النتيجة، وده بالظبط اللي بيحصل مع الكمبيوتر لأنه مبيخمنش قصدك. في البرامج الحقيقية اسأل نفسك: إيه اللي داخل؟ إيه اللي خارج؟ ولو المدخل غلط يحصل إيه؟</p><pre>اقرأ السعر
 اقرأ الكمية
 الإجمالي = السعر × الكمية
 اطبع الإجمالي</pre><h3>راجع نفسك</h3><ul><li>الخوارزمية هي: <strong>خطوات مرتبة لحل مشكلة</strong></li><li>في حساب الفاتورة، السعر يعتبر: <strong>مدخل</strong></li><li>الكمبيوتر بينفذ التعليمات: <strong>حسب ترتيبها</strong></li></ul></article><article id="c1"><h2>المتغيرات وأنواع البيانات</h2><p>المستوى: مبتدئ</p><p>المتغير اسم لمكان بيتخزن فيه قيمة تقدر تغيرها.</p><p>أشهر الأنواع: عدد صحيح، عدد عشري، نص، وقيمة منطقية (صح أو غلط).</p><p>اختار اسم المتغير على حسب معناه، زي price بدل p. من الغلطات المنتشرة جمع نص على رقم، فالنتيجة تطلع &quot;5&quot; + 3 = &quot;53&quot; بدل 8. عشان كده حوّل النص لرقم قبل الحساب، واطبع نوع القيمة لو النتيجة استغربتها.</p><pre>let price = 12.5;
@@ -28,4 +279,49 @@ console.log(Number.isNaN(n));</pre><h3>راجع نفسك</h3><ul><li>Number(&quo
 { let x = 2; }
 console.log(x);</pre><h3>راجع نفسك</h3><ul><li>المثال بيطبع: <strong>1</strong></li><li>const معناها: <strong>مينفعش يتعاد تعيينه</strong></li><li>المتغير المحلي بيتشاف: <strong>في نطاقه</strong></li></ul></article><article id="c10"><h2>الدوال العليا</h2><p>المستوى: متوسط</p><p>map و filter و reduce بتشتغل على القوائم من غير حلقات يدوية.</p><p>map للتحويل، و filter للاختيار، و reduce للتجميع. تقدر تسلسلهم ورا بعض فيبقى الكود بيتقري كأنه خطوات. خلي بالك تدي reduce قيمة بداية، وإلا القائمة الفاضية هتعمل خطأ.</p><pre>console.log([1,2,3,4].filter(x =&gt; x % 2 === 0).map(x =&gt; x * 10));</pre><h3>راجع نفسك</h3><ul><li>filter بترجع: <strong>العناصر المطابقة</strong></li><li>map بترجع: <strong>قائمة محولة</strong></li><li>reduce تنفع لـ: <strong>حساب مجموع</strong></li></ul></article><article id="c11"><h2>العودية Recursion</h2><p>المستوى: متقدم</p><p>دالة بتنادي نفسها ولازم ليها حالة توقف.</p><p>أي دالة عودية محتاجة حالة أساسية توقفها، وخطوة بتقرب المشكلة من الحالة دي. بتنفع مع الفولدرات جوه فولدرات والأشجار. لو المشكلة بسيطة، الحلقة العادية غالبًا أوضح وأخف على الذاكرة.</p><pre>function f(n) { return n &lt;= 1 ? 1 : n * f(n - 1); }
 console.log(f(5));</pre><h3>راجع نفسك</h3><ul><li>f(5) هنا: <strong>120</strong></li><li>من غير حالة توقف: <strong>Stack overflow</strong></li><li>العودية هي: <strong>دالة تنادي نفسها</strong></li></ul></article><article id="c12"><h2>تعقيد الخوارزميات</h2><p>المستوى: متقدم</p><p>Big O بتوصف نمو الوقت مع حجم البيانات.</p><p>التعقيد مش وقت بالثواني، هو شكل الزيادة. لو البيانات بقت عشر أضعاف، حلقة واحدة هتاخد حوالي عشر أضعاف، وحلقتين متداخلتين حوالي مية ضعف. اهتم بيه لما البيانات تكبر، مش في قائمة من خمس عناصر.</p><h3>راجع نفسك</h3><ul><li>حلقة واحدة على n: <strong>O(n)</strong></li><li>حلقتين متداخلتين: <strong>O(n²)</strong></li><li>الوصول لعنصر بالفهرس: <strong>O(1)</strong></li></ul></article><article id="c13"><h2>الترتيب</h2><p>المستوى: متقدم</p><p>فيه خوارزميات ترتيب كتير، وفي الشغل استخدم المكتبة الجاهزة.</p><p>sort من غير دالة مقارنة بترتب الأرقام كأنها نصوص، فالعشرة تيجي قبل الاتنين. وكمان بتغير القائمة الأصلية، فلو محتاجها خد نسخة الأول. للأسماء العربية استخدم localeCompare.</p><pre>console.log([10, 2, 5].sort((a, b) =&gt; a - b));</pre><h3>راجع نفسك</h3><ul><li>ترتيب الأرقام محتاج: <strong>دالة مقارنة</strong></li><li>Merge sort تعقيده: <strong>O(n log n)</strong></li><li>الترتيب تصاعدي يبدأ بـ: <strong>الأصغر</strong></li></ul></article><article id="c14"><h2>البرمجة غير المتزامنة</h2><p>المستوى: احتراف</p><p>Promise و async/await للعمليات اللي بتاخد وقت من غير ما توقف البرنامج.</p><p>طلب بيانات من النت بياخد وقت، ولو البرنامج استنى واقف الشاشة هتعلق. await بتوقف الدالة دي بس لحد ما النتيجة توصل. غلطة منتشرة إنك تنسى await فتلاقي Promise مكان القيمة.</p><pre>async function f() { return 5; }
-f().then(v =&gt; console.log(v));</pre><h3>راجع نفسك</h3><ul><li>async function بترجع: <strong>Promise</strong></li><li>await بتستنى: <strong>نتيجة Promise</strong></li><li>أخطاء await تتمسك بـ: <strong>try/catch</strong></li></ul></article><article id="c15"><h2>كتابة كود نظيف</h2><p>المستوى: احتراف</p><p>أسماء واضحة، دوال قصيرة، ومن غير تكرار.</p><p>الكود بيتقري أكتر ما بيتكتب. لو لقيت نفسك بتنسخ نفس السطور تلات مرات، اعملها دالة. امسح الكود القديم المتعلق عليه لأن Git حافظه، وخلي كل ملف مسؤول عن موضوع واحد.</p><h3>راجع نفسك</h3><ul><li>الاسم الأفضل: <strong>totalPrice</strong></li><li>تكرار الكود: <strong>نحطه في دالة</strong></li><li>التعليق المفيد بيشرح: <strong>السبب</strong></li></ul></article></main><hr><p>طريق المبرمج · حازم أحمد بهاء · <span dir="ltr">hazambhaa@gmail.com</span></p></body></html>
+f().then(v =&gt; console.log(v));</pre><h3>راجع نفسك</h3><ul><li>async function بترجع: <strong>Promise</strong></li><li>await بتستنى: <strong>نتيجة Promise</strong></li><li>أخطاء await تتمسك بـ: <strong>try/catch</strong></li></ul></article><article id="c15"><h2>كتابة كود نظيف</h2><p>المستوى: احتراف</p><p>أسماء واضحة، دوال قصيرة، ومن غير تكرار.</p><p>الكود بيتقري أكتر ما بيتكتب. لو لقيت نفسك بتنسخ نفس السطور تلات مرات، اعملها دالة. امسح الكود القديم المتعلق عليه لأن Git حافظه، وخلي كل ملف مسؤول عن موضوع واحد.</p><h3>راجع نفسك</h3><ul><li>الاسم الأفضل: <strong>totalPrice</strong></li><li>تكرار الكود: <strong>نحطه في دالة</strong></li><li>التعليق المفيد بيشرح: <strong>السبب</strong></li></ul></article>
+<div class="lesson-nav"><a href="/">→ العودة للرئيسية</a><a href="/python.html">المسار التالي: لغة Python ←</a></div>
+<section class="rating-box" id="rating">
+  <h2>قيّم الصفحة وتواصل معانا</h2>
+  <p>رأيك بيساعدنا نطور الدروس ونصلح أي خطأ بسرعة. اختار تقييمك وابعته مباشرة على بريد الموقع:</p>
+  <form id="rf">
+    <p><label>التقييم:<br>
+      <select id="stars" required style="width:100%;max-width:260px;margin-top:6px">
+        <option value="">اختار عدد النجوم</option>
+        <option value="5">★★★★★ ممتاز</option>
+        <option value="4">★★★★ جيد جدًا</option>
+        <option value="3">★★★ جيد</option>
+        <option value="2">★★ مقبول</option>
+        <option value="1">★ يحتاج تحسين</option>
+      </select>
+    </label></p>
+    <p><label>ملاحظتك أو اقتراحك:<br>
+      <textarea id="op" rows="4" maxlength="600" style="width:100%;margin-top:6px" placeholder="اكتب رأيك في الشرح أو اقترح درس جديد..."></textarea>
+    </label></p>
+    <button type="submit">إرسال التقييم بالبريد</button>
+  </form>
+  <p class="muted" style="margin-top:10px">الزر يفتح برنامج البريد برسالة جاهزة إلى <a href="mailto:hazambhaa@gmail.com"><span dir="ltr">hazambhaa@gmail.com</span></a>، ولو لم يفتح تقدر تراسلنا مباشرة على نفس العنوان.</p>
+</section>
+<script>
+document.getElementById('rf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var s=document.getElementById('stars').value;
+  var b=document.getElementById('op').value;
+  var subj='تقييم طريق المبرمج - أساسيات البرمجة: '+s+' من 5';
+  location.href='mailto:hazambhaa@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b);
+});
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/">الرئيسية</a>
+    <a href="/about.html">عن الموقع</a>
+    <a href="/contact.html">اتصل بنا</a>
+    <a href="/privacy.html">سياسة الخصوصية</a>
+    <a href="/terms.html">شروط الاستخدام</a>
+  </div>
+  <p>طريق المبرمج · تطوير: حازم أحمد بهاء · <a href="mailto:hazambhaa@gmail.com"><span dir="ltr">hazambhaa@gmail.com</span></a></p>
+</footer>
+</body>
+</html>

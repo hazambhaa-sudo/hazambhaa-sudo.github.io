@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tareek-elmobarmeg/
+
+Sitemap: https://hazambhaa-sudo.github.io/sitemap.xml
